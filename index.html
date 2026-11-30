@@ -86,8 +86,8 @@ p,h1,h2,ol,ul{margin:0;padding:0}
 .g.lock{border-style:dashed;background:none}.g.lock b{color:var(--faint)}
 .arrow{width:calc(var(--u)*4);height:2px;background:var(--faint);position:relative}
 .arrow::after{content:"";position:absolute;right:0;top:-5px;border:6px solid transparent;border-left-color:var(--faint);border-right:0}
-.nums{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*3.4) calc(var(--u)*4);align-content:center}
-.nums b{display:block;font:700 max(36px,calc(var(--u)*6.6))/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*3.4) calc(var(--u)*6);align-content:center}
+.nums b{display:block;font:700 max(36px,calc(var(--u)*8))/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nums span{display:block;color:var(--mute);margin-top:.5em;font-size:max(15px,calc(var(--u)*1.6));max-width:24ch}
 .gapd{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:0;align-items:center}
 .gapd>div{padding:calc(var(--u)*2.6);display:flex;flex-direction:column;gap:calc(var(--u)*1);min-height:calc(var(--u)*18);justify-content:center}
@@ -180,8 +180,17 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
   <p class="by beat" style="--d:1.2s">Bernardas Jankauskas, founder</p>
 </section>
 
+<section class="screen" id="gap" data-n>
+  <h2 class="h wide"><span class="beat">Too small for funds.</span> <span class="beat mint" style="--d:.7s">Too many for humans.</span></h2>
+  <div class="gapd">
+    <div class="side"><b>Humans</b><span>can't watch <span id="g-n">839</span> markets, or stay disciplined across 4,000 trades</span></div>
+    <div class="mid"><b>Where it trades</b><span>Small markets. Minutes after an event. Fixed risk on every trade.</span></div>
+    <div class="side"><b>Funds</b><span>can't put $100 million into a market that trades a few million a day</span></div>
+  </div>
+</section>
+
 <section class="screen" id="markets" data-n>
-  <h2 class="h wide"><span class="beat"><span id="mk-n">839</span> markets.</span> <span class="beat" style="--d:.6s">Every 15 minutes.</span> <span class="beat mint" style="--d:1.2s">No human.</span></h2>
+  <h2 class="h wide"><span class="beat"><span id="mk-n">839</span> markets.</span> <span class="beat" style="--d:.6s">Every 15 minutes.</span> <span class="beat mint" style="--d:1.2s">No one at the desk.</span></h2>
   <div class="fill"><canvas id="grid"></canvas></div>
   <p class="foot">Every perpetual futures market on Bybit: price, open interest, funding, crowd positioning, liquidations.</p>
 </section>
@@ -189,7 +198,7 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
 <section class="screen warm" id="kill" data-n>
   <h2 class="h wide"><span class="beat">AI invents strategies.</span> <span class="beat coral" style="--d:.7s">Statistics kills them.</span></h2>
   <div class="kill">
-    <div class="fsq" id="fsq" aria-label="Every strategy Claude has written, one square each"></div>
+    <div><div class="fsq" id="fsq" aria-label="Every strategy Claude has written, one square each"></div><p class="foot" id="k-rest" style="margin-top:calc(var(--u)*1.6)"></p></div>
     <div class="knums">
       <div><b id="k-all">–</b><span>strategies written by Claude</span></div>
       <div><b class="coral" id="k-dead">–</b><span>eliminated: lost, or proved nothing, after fees</span></div>
@@ -199,58 +208,47 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
 </section>
 
 <section class="screen" id="pass" data-n>
-  <h2 class="h wide"><span class="beat">One passed</span> <span class="beat mint" style="--d:.6s">the sealed test.</span></h2>
+  <h2 class="h wide"><span class="beat">Another passed</span> <span class="beat mint" style="--d:.6s">a sealed test.</span></h2>
   <div class="pass">
     <p class="mega mint" id="p-r">+0.54R</p>
     <ul class="spec">
       <li><b>Per trade, after fees and funding</b></li>
       <li>Out-of-sample: tested once, on 78 unseen trades</li>
-      <li>t-statistic 2.47 · 1 of 34 families searched</li>
-      <li class="now"><i class="pulse"></i><span>In live validation now: <span id="p-n">5</span> of 100 trades</span></li>
+      <li>From a separate search: 1 of 34 strategy families · t-statistic 2.47</li>
+      <li class="now"><i class="pulse"></i><span>In forward validation: <span id="p-n">5</span> trades so far. Too few to read.</span></li>
     </ul>
   </div>
   <p class="foot">R is one unit of risk. +0.54R: on average, each trade earned 54% of what it risked.</p>
 </section>
 
 <section class="screen" id="zero" data-n>
-  <h2 class="h wide"><span class="beat">Real capital at risk:</span> <span class="beat mint" style="--d:.6s">€0.</span></h2>
+  <h2 class="h wide"><span class="beat">Real money stays locked.</span> <span class="beat mint" style="--d:.6s">Until it's earned.</span></h2>
   <div class="gate">
-    <div class="g on"><b>Practice account</b><span><span id="z-n">4,639</span> trades with fake money, on live prices</span></div>
+    <div class="g on"><b>Practice account</b><span><span id="z-n">4,639</span> trades with paper money, on live prices</span></div>
     <i class="arrow"></i>
-    <div class="g"><b>The bar, set in advance</b><span>100 live trades · 16 weeks · t ≥ 3.5</span></div>
+    <div class="g"><b>The bar, set in advance</b><span>100 forward trades · 16 weeks · t ≥ 3.5</span></div>
     <i class="arrow"></i>
     <div class="g lock"><b>Real capital</b><span>Locked in code. Only I can open it.</span></div>
   </div>
-  <p class="foot big">Research phase: not yet profitable after fees. That is what the practice account is for.</p>
+  <p class="foot big" id="z-foot">After fees: −0.02R per trade. Not profitable yet. Real capital at risk: €0.</p>
 </section>
 
 <section class="screen" id="built" data-n>
-  <h2 class="h wide"><span class="beat">8 months.</span> <span class="beat" style="--d:.6s">One founder.</span> <span class="beat mint" style="--d:1.2s"><span id="b-jobs">18</span> programs, 24/7.</span></h2>
+  <h2 class="h wide"><span class="beat">8 months.</span> <span class="beat" style="--d:.6s">One founder.</span> <span class="beat mint" style="--d:1.2s"><span id="b-jobs">18</span> programs, unattended.</span></h2>
   <div class="nums">
     <div><b id="b-lines">–</b><span>lines of code</span></div>
     <div><b id="b-commits">–</b><span>commits, built with Claude Code</span></div>
     <div><b id="b-runs">–</b><span>Claude runs with no one at the keyboard</span></div>
-    <div><b id="b-candles">–</b><span>price candles stored</span></div>
-    <div><b id="b-tests">–</b><span>backtests, on up to two years of history</span></div>
     <div><b id="b-twins">–</b><span>control trades simulated, to separate skill from luck</span></div>
   </div>
 </section>
 
-<section class="screen" id="gap" data-n>
-  <h2 class="h wide"><span class="beat">Too small for funds.</span> <span class="beat mint" style="--d:.7s">Too fast for humans.</span></h2>
-  <div class="gapd">
-    <div class="side"><b>Humans</b><span>can't watch <span id="g-n">839</span> markets, or hold discipline across 4,000 trades</span></div>
-    <div class="mid"><b>Where it hunts</b><span>Small markets. Minutes after an event. Fixed risk on every trade.</span></div>
-    <div class="side"><b>Funds</b><span>can't put $100 million into a market that trades a few million a day</span></div>
-  </div>
-</section>
-
 <section class="screen" id="road" data-n>
-  <h2 class="h wide"><span class="beat">Lab.</span> <span class="beat mint" style="--d:.6s">Edge.</span> <span class="beat dim" style="--d:1.2s">Capital.</span></h2>
+  <h2 class="h wide"><span class="beat">Lab.</span> <span class="beat mint" style="--d:.6s">Proof.</span> <span class="beat dim" style="--d:1.2s">Capital.</span></h2>
   <div class="road">
-    <div class="rs done"><b>Lab</b><em>Built</em><span>Autonomous since September. Moving from a laptop to a server in December.</span></div>
-    <div class="rs now"><b>Edge</b><em>Now</em><span>One strategy in live validation. A second on trial. Decision report: 31 December.</span></div>
-    <div class="rs next"><b>Capital</b><em>Next</em><span>My own first. Then partners', under EU rules.</span></div>
+    <div class="rs done"><b>Lab</b><em>Built</em><span>Autonomous since September.</span></div>
+    <div class="rs now"><b>Proof</b><em>Now</em><span>One strategy in forward validation. A second on trial. Decision report: 31 December.</span></div>
+    <div class="rs next"><b>Capital</b><em>Next</em><span>My own, once a strategy clears the bar.</span></div>
   </div>
 </section>
 
@@ -264,7 +262,7 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
     </ol>
     <div class="qr"><div id="qr"></div><p id="qr-url">janbernardas.github.io</p></div>
   </div>
-  <p class="foot big"><span class="mint">What I bring:</span> how to run Claude with no one at the keyboard. <span id="a-runs">1,592</span> runs of lessons.</p>
+  <p class="foot big" style="font-size:max(19px,calc(var(--u)*2.5))"><span class="mint">What I bring:</span> I run AI agents unattended. <span id="a-runs">1,592</span> runs. I'll show you how.</p>
 </section>
 
 <section class="screen q" id="q-role" data-q="1">
@@ -294,9 +292,10 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
   <div><p class="qt">Question</p><h2 class="h wide">When does real money go in?</h2></div>
   <p class="lead">When a strategy passes a bar that was set before the results.</p>
   <ul class="pts">
-    <li>The bar, set on 27 September: at least 100 live trades, 16 weeks, t ≥ 3.5.</li>
+    <li>The bar, set on 27 September: at least 100 forward trades, 16 weeks, t ≥ 3.5.</li>
     <li>The sealed-test strategy has <span id="q-notice">5 of 100</span> so far. It trades a few times a month; that sample is far too small to read.</li>
     <li>One of Claude's strategies is on live trial: confirmed or killed after 20 fresh results.</li>
+    <li>If a strategy doesn't clear the bar, it is retired. The numbers decide, not me.</li>
     <li>Only I can switch real money on.</li>
   </ul>
 </section>
@@ -315,7 +314,7 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
   <ul class="pts">
     <li>Stage 1: a lab that finds strategies and kills the false ones. Built.</li>
     <li>Stage 2: trade my own capital with what survives.</li>
-    <li>Stage 3: partners' capital, under EU licences. That is the introduction I'm asking for.</li>
+    <li>Stage 3, only after years of real results: partners' capital, under EU licences.</li>
   </ul>
 </section>
 <section class="screen q" id="q-cost" data-q="6">
@@ -415,9 +414,11 @@ function render() {
     }
   }
   set("mk-n", fmt(D.scan_coins)); set("g-n", fmt(D.scan_coins));
+  set("k-rest", "The other " + fmt(Math.max(0, (D.ideas || 0) - dead() - ((D.verdicts || {}).screened_machine || 1))) + " are still under test.");
   set("k-all", fmt(D.ideas)); set("k-dead", fmt(dead())); set("k-live", fmt((D.verdicts || {}).screened_machine || 1));
   if (D.notice) { set("p-n", fmt(D.notice.n)); set("q-notice", fmt(D.notice.n) + " of 100 (" + (D.notice.r > 0 ? "+" : "−") + Math.abs(Number(D.notice.r)).toFixed(1) + "R)"); }
   set("z-n", fmt(D.orders_total));
+  if (D.mean_r_all != null) set("z-foot", "After fees: " + Number(D.mean_r_all).toFixed(2).replace("-", "−") + "R per trade. Not profitable yet. Real capital at risk: €0.");
   set("b-jobs", fmt(D.jobs || 18));
   set("b-lines", fmt(Math.round((g.lines || 213000) / 1000) * 1000)); set("b-commits", fmt(g.commits)); set("b-runs", fmt(D.ai_cycles_ok));
   set("b-candles", big(D.candles)); set("b-tests", fmt(D.studies)); set("b-twins", big(D.twins));

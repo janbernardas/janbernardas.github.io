@@ -1,1 +1,1 @@
-window.GLOSS_EXTRA = {"short-liq-bar-perp-discount-fade-short":"When a coin jumps as bets against it are force-closed while its futures trade below its real price, bet the jump is given back."};
+window.GLOSS_EXTRA = {"retail-short-range-high-weak-mkt-long":"On a weak day, when a coin sits at the top of its range and the crowd bets against it, bet it keeps rising."};

@@ -63,6 +63,20 @@ p,h1,h2,ol,ul{margin:0;padding:0}
 .xl{font-size:max(48px,calc(var(--u)*11));max-width:none}
 .sub{font:500 max(22px,calc(var(--u)*3.6))/1.1 "Space Grotesk",sans-serif;color:var(--mint);letter-spacing:-.02em}
 .by{color:var(--mute);font-size:max(15px,calc(var(--u)*1.7));margin-top:calc(var(--u)*3)}
+.step{font:600 max(14px,calc(var(--u)*1.5)) Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-bottom:calc(var(--u)*-1.6)}
+.def{font:500 max(20px,calc(var(--u)*2.9))/1.25 "Space Grotesk",sans-serif;letter-spacing:-.015em;max-width:36ch}
+.steps{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*3);align-content:center}
+.steps i{display:grid;place-items:center;width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;border:2px solid var(--mint);color:var(--mint);font:700 max(20px,calc(var(--u)*2.4)) "Space Grotesk",sans-serif;font-style:normal;margin-bottom:calc(var(--u)*1.6)}
+.steps b{display:block;font:700 max(26px,calc(var(--u)*4))/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.steps span{display:block;color:var(--mute);margin-top:calc(var(--u)*1);font-size:max(16px,calc(var(--u)*1.8));line-height:1.35}
+.rule{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2);border-left:4px solid var(--mint);padding-left:calc(var(--u)*3)}
+.rule p{font:600 max(26px,calc(var(--u)*4.2))/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em;max-width:27ch;min-height:3.6em}
+.rule span{color:var(--mute);font-size:max(15px,calc(var(--u)*1.7))}
+.nums.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*3.4) calc(var(--u)*4)}
+.nums.three b{font-size:max(36px,calc(var(--u)*7))}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3.4)}
+.rows b{display:block;font:700 max(26px,calc(var(--u)*4.4))/1.05 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.rows span{display:block;color:var(--mute);margin-top:.5em;font-size:max(16px,calc(var(--u)*2))}
 .fill{flex:1;position:relative;min-height:220px}
 .fill canvas{position:absolute;inset:0;width:100%;height:100%}
 .kill{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:calc(var(--u)*5);align-items:center}
@@ -138,7 +152,8 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
   .screen{position:relative;opacity:1;visibility:visible;padding:48px max(5vw,16px,env(safe-area-inset-left,0px)) 44px;border-top:1px solid var(--line);gap:24px;min-height:0}
   .beat{opacity:1;transform:none}
   .bar,.qmenu{display:none}
-  .live,.kill,.pass,.ask,.qgrid,.gate,.gapd,.road,.nums{grid-template-columns:minmax(0,1fr);gap:22px}
+  .live,.kill,.pass,.ask,.qgrid,.gate,.gapd,.road,.nums,.steps,.nums.three{grid-template-columns:minmax(0,1fr);gap:22px}
+  .step{margin-bottom:0}
   .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tape{height:300px;border-left:0;padding-left:0}
   .tape-in{left:0}
@@ -176,61 +191,74 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
 
 <section class="screen center" id="title" data-n>
   <h1 class="h xl"><span class="beat">Trading Copilot</span></h1>
-  <p class="sub beat" style="--d:.6s">An autonomous AI trading lab.</p>
+  <p class="def beat" style="--d:.6s">An AI that trades crypto by itself. It practises with fake money, learns from every trade, and gets real money only when it proves it can win.</p>
   <p class="by beat" style="--d:1.2s">Bernardas Jankauskas, founder</p>
 </section>
 
-<section class="screen" id="gap" data-n>
-  <h2 class="h wide"><span class="beat">Too small for funds.</span> <span class="beat mint" style="--d:.7s">Too many for humans.</span></h2>
-  <div class="gapd">
-    <div class="side"><b>Humans</b><span>can't watch <span id="g-n">839</span> markets, or stay disciplined across 4,000 trades</span></div>
-    <div class="mid"><b>Where it trades</b><span>Small markets. Minutes after an event. Fixed risk on every trade.</span></div>
-    <div class="side"><b>Funds</b><span>can't put $100 million into a market that trades a few million a day</span></div>
+<section class="screen" id="how" data-n>
+  <h2 class="h wide"><span class="beat">How it works.</span> <span class="beat mint" style="--d:.6s">Four steps, on repeat.</span></h2>
+  <div class="steps">
+    <div><i>1</i><b>Watch</b><span>Every 15 minutes it reads every coin on Bybit.</span></div>
+    <div><i>2</i><b>Think</b><span>The AI spots a pattern and writes it down as a rule.</span></div>
+    <div><i>3</i><b>Trade</b><span>It trades that rule by itself, with fake money, on real prices.</span></div>
+    <div><i>4</i><b>Learn</b><span>It scores every trade. Rules that win stay. Rules that lose are deleted.</span></div>
   </div>
 </section>
 
 <section class="screen" id="markets" data-n>
-  <h2 class="h wide"><span class="beat"><span id="mk-n">839</span> markets.</span> <span class="beat" style="--d:.6s">Every 15 minutes.</span> <span class="beat mint" style="--d:1.2s">No one at the desk.</span></h2>
+  <p class="step">Step 1 · Watch</p>
+  <h2 class="h wide"><span class="beat">It watches <span id="mk-n">839</span> coins.</span> <span class="beat" style="--d:.6s">Every 15 minutes.</span> <span class="beat mint" style="--d:1.2s">No one at the desk.</span></h2>
   <div class="fill"><canvas id="grid"></canvas></div>
-  <p class="foot">Every perpetual futures market on Bybit: price, open interest, funding, crowd positioning, liquidations.</p>
+  <p class="foot">Every coin you can trade on Bybit: its price, how much money is flowing in, and which way traders are betting.</p>
+</section>
+
+<section class="screen" id="think" data-n>
+  <p class="step">Step 2 · Think</p>
+  <h2 class="h wide"><span class="beat">The AI writes</span> <span class="beat mint" style="--d:.6s">a trading rule.</span></h2>
+  <div class="rule"><p id="rule-t" data-text="When a coin is falling behind the rest of the market, and new money keeps betting against it: bet that it keeps falling."></p><span id="rule-by">A real rule, written by Claude. One of 371.</span></div>
+  <p class="foot">It reads the market and writes its own rules: about five new ones a day.</p>
+</section>
+
+<section class="screen" id="trade" data-n>
+  <p class="step">Step 3 · Trade</p>
+  <h2 class="h wide"><span class="beat">It trades the rule</span> <span class="beat mint" style="--d:.6s">by itself.</span></h2>
+  <div class="nums three">
+    <div><b id="t-n">20</b><span>trades placed with that one rule, with nobody clicking</span></div>
+    <div><b id="t-all">4,642</b><span>trades placed with all its rules since September</span></div>
+    <div><b>0.5%</b><span>of the account risked per trade, with an automatic stop</span></div>
+  </div>
+  <p class="foot big">Fake money. Real prices. A practice account at Bybit, the exchange.</p>
 </section>
 
 <section class="screen warm" id="kill" data-n>
-  <h2 class="h wide"><span class="beat">AI invents strategies.</span> <span class="beat coral" style="--d:.7s">Statistics kills them.</span></h2>
+  <p class="step">Step 4 · Learn</p>
+  <h2 class="h wide"><span class="beat">It keeps score.</span> <span class="beat coral" style="--d:.7s">Losers are deleted.</span></h2>
   <div class="kill">
     <div><div class="fsq" id="fsq" aria-label="Every strategy Claude has written, one square each"></div><p class="foot" id="k-rest" style="margin-top:calc(var(--u)*1.6)"></p></div>
     <div class="knums">
-      <div><b id="k-all">–</b><span>strategies written by Claude</span></div>
-      <div><b class="coral" id="k-dead">–</b><span>eliminated: lost, or proved nothing, after fees</span></div>
-      <div><b class="mint" id="k-live">–</b><span>promoted to live trial</span></div>
+      <div><b id="k-all">–</b><span>rules written by the AI</span></div>
+      <div><b class="coral" id="k-dead">–</b><span>deleted: they lost money, or proved nothing</span></div>
+      <div><b class="mint" id="k-live">–</b><span>looks promising: the rule from step 2</span></div>
     </div>
   </div>
 </section>
 
-<section class="screen" id="pass" data-n>
-  <h2 class="h wide"><span class="beat">Another passed</span> <span class="beat mint" style="--d:.6s">a sealed test.</span></h2>
-  <div class="pass">
-    <p class="mega mint" id="p-r">+0.54R</p>
-    <ul class="spec">
-      <li><b>Per trade, after fees and funding</b></li>
-      <li>Out-of-sample: tested once, on 78 unseen trades</li>
-      <li>From a separate search: 1 of 34 strategy families · t-statistic 2.47</li>
-      <li class="now"><i class="pulse"></i><span>In forward validation: <span id="p-n">5</span> trades so far. Too few to read.</span></li>
-    </ul>
+<section class="screen" id="today" data-n>
+  <h2 class="h wide"><span class="beat">Where it stands</span> <span class="beat mint" style="--d:.6s">today.</span></h2>
+  <div class="rows">
+    <div><b class="coral">Not profitable yet.</b><span id="td-1s">After fees it loses 2 cents for every dollar it risks.</span></div>
+    <div><b class="mint">One rule passed a hard test.</b><span>On 78 trades it had never seen, it won 54 cents for every dollar risked.</span></div>
+    <div><b>Real money lost: €0.</b><span>It practises with fake money until a rule proves itself.</span></div>
   </div>
-  <p class="foot">R is one unit of risk. +0.54R: on average, each trade earned 54% of what it risked.</p>
 </section>
 
-<section class="screen" id="zero" data-n>
-  <h2 class="h wide"><span class="beat">Real money stays locked.</span> <span class="beat mint" style="--d:.6s">Until it's earned.</span></h2>
-  <div class="gate">
-    <div class="g on"><b>Practice account</b><span><span id="z-n">4,639</span> trades with paper money, on live prices</span></div>
-    <i class="arrow"></i>
-    <div class="g"><b>The bar, set in advance</b><span>100 forward trades · 16 weeks · t ≥ 3.5</span></div>
-    <i class="arrow"></i>
-    <div class="g lock"><b>Real capital</b><span>Locked in code. Only I can open it.</span></div>
+<section class="screen" id="goal" data-n>
+  <h2 class="h wide"><span class="beat">The goal: an AI that trades</span> <span class="beat mint" style="--d:.6s">my real money, by itself.</span></h2>
+  <div class="road">
+    <div class="rs done"><b>Practice</b><em>Now</em><span>Fake money, real prices. It learns from every trade.</span></div>
+    <div class="rs now"><b>Proof</b><em>Next</em><span>A rule must keep winning over 100 trades.</span></div>
+    <div class="rs next"><b>Real money</b><em>Then</em><span>Switched on by me. The more it trades, the more it learns.</span></div>
   </div>
-  <p class="foot big" id="z-foot">After fees: −0.02R per trade. Not profitable yet. Real capital at risk: €0.</p>
 </section>
 
 <section class="screen" id="built" data-n>
@@ -240,15 +268,6 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
     <div><b id="b-commits">–</b><span>commits, built with Claude Code</span></div>
     <div><b id="b-runs">–</b><span>Claude runs with no one at the keyboard</span></div>
     <div><b id="b-twins">–</b><span>control trades simulated, to separate skill from luck</span></div>
-  </div>
-</section>
-
-<section class="screen" id="road" data-n>
-  <h2 class="h wide"><span class="beat">Lab.</span> <span class="beat mint" style="--d:.6s">Proof.</span> <span class="beat dim" style="--d:1.2s">Capital.</span></h2>
-  <div class="road">
-    <div class="rs done"><b>Lab</b><em>Built</em><span>Autonomous since September.</span></div>
-    <div class="rs now"><b>Proof</b><em>Now</em><span>One strategy in forward validation. A second on trial. Decision report: 31 December.</span></div>
-    <div class="rs next"><b>Capital</b><em>Next</em><span>My own, once a strategy clears the bar.</span></div>
   </div>
 </section>
 
@@ -414,10 +433,14 @@ function render() {
     }
   }
   set("mk-n", fmt(D.scan_coins)); set("g-n", fmt(D.scan_coins));
-  set("k-rest", "The other " + fmt(Math.max(0, (D.ideas || 0) - dead() - ((D.verdicts || {}).screened_machine || 1))) + " are still under test.");
+  set("k-rest", (ex ? "That rule so far: " + fmt(ex.n) + " trades, " + (ex.r >= 0 ? "winning " : "losing ") + Math.round(Math.abs(ex.r) * 100) + " cents per dollar risked. " : "") + "The other " + fmt(Math.max(0, (D.ideas || 0) - dead() - ((D.verdicts || {}).screened_machine || 1))) + " are still being tested.");
   set("k-all", fmt(D.ideas)); set("k-dead", fmt(dead())); set("k-live", fmt((D.verdicts || {}).screened_machine || 1));
   if (D.notice) { set("p-n", fmt(D.notice.n)); set("q-notice", fmt(D.notice.n) + " of 100 (" + (D.notice.r > 0 ? "+" : "−") + Math.abs(Number(D.notice.r)).toFixed(1) + "R)"); }
-  set("z-n", fmt(D.orders_total));
+  set("z-n", fmt(D.orders_total)); set("t-all", fmt(D.orders_total));
+  const ex = D.example, rt = $("rule-t");
+  if (rt && !rt.textContent && !rt._iv) rt.textContent = rt.dataset.text;
+  if (ex) { set("rule-by", "A real rule, written by Claude on " + dm(ex.at) + ". One of " + fmt(D.ideas) + "."); set("t-n", fmt(ex.n)); }
+  if (D.mean_r_all != null) set("td-1s", "After fees it " + (D.mean_r_all < 0 ? "loses " : "wins ") + Math.round(Math.abs(D.mean_r_all) * 100) + " cents for every dollar it risks.");
   if (D.mean_r_all != null) set("z-foot", "After fees: " + Number(D.mean_r_all).toFixed(2).replace("-", "−") + "R per trade. Not profitable yet. Real capital at risk: €0.");
   set("b-jobs", fmt(D.jobs || 18));
   set("b-lines", fmt(Math.round((g.lines || 213000) / 1000) * 1000)); set("b-commits", fmt(g.commits)); set("b-runs", fmt(D.ai_cycles_ok));
@@ -480,6 +503,12 @@ function runKill(instant) {
   if (!instant) { countUp("k-all", N, { dur: 900 }); const e = $("k-dead"); if (e) { e.textContent = "0"; setTimeout(() => countUp("k-dead", nd, { dur: 2200 }), 1100); } }
 }
 
+function typeRule() {
+  const e = $("rule-t"); if (!e) return; const txt = e.dataset.text;
+  if (still || !stageMode()) { e.textContent = txt; return; }
+  clearInterval(e._iv); let i = 0; e.textContent = "";
+  e._iv = setInterval(() => { i += 2; e.textContent = txt.slice(0, i); if (i >= txt.length) { clearInterval(e._iv); e._iv = 0; } }, 30);
+}
 const NS = "http://www.w3.org/2000/svg";
 function drawEq() {
   const box = $("fig-eq"); if (!box || !box.clientWidth) return;
@@ -509,6 +538,8 @@ function enter(id) {
   if (id === "live") countUp("c-total", D.orders_total, { dur: 1800 });
   if (id === "markets") startGrid();
   if (id === "kill") runKill(false);
+  if (id === "think") typeRule();
+  if (id === "trade") { countUp("t-n", (D.example || {}).n); countUp("t-all", D.orders_total); }
   if (id === "pass") countUp("p-r", 0.54, { dec: 2, pre: "+", suf: "R", dur: 1300 });
   if (id === "built") { const g = D.git || {}; countUp("b-lines", Math.round((g.lines || 213000) / 1000) * 1000); countUp("b-commits", g.commits); countUp("b-runs", D.ai_cycles_ok); countUp("b-tests", D.studies); }
   if (id === "q-profit") requestAnimationFrame(drawEq);

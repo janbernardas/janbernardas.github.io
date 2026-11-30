@@ -26,7 +26,7 @@ h2.long{font-size:max(26px,calc(var(--u)*3.4));max-width:34ch}
 p{margin:0}
 .t{font-size:max(16px,calc(var(--u)*1.5));color:var(--ink)}
 .m{color:var(--mute)}
-.s{font-size:max(13px,calc(var(--u)*1.12));color:var(--mute);line-height:1.4}
+.s{font-size:max(13px,calc(var(--u)*1.2));color:var(--mute);line-height:1.4}
 .num{font:700 max(34px,calc(var(--u)*5.2))/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .num.md{font-size:max(26px,calc(var(--u)*3.3))}
 .mint{color:var(--mint)}.coral{color:var(--coral)}
@@ -52,8 +52,10 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.2)}
 .tile{display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*.8)}
 .clock{font:600 max(22px,calc(var(--u)*2.2))/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;color:var(--mute)}
-.words{display:flex;flex-direction:column;gap:calc(var(--u)*1.2);overflow:hidden}
-.words blockquote{margin:0;font:500 max(16px,calc(var(--u)*1.4))/1.42 Inter,sans-serif;color:var(--ink);border-left:3px solid var(--mint);padding-left:calc(var(--u)*1.4)}
+.words{display:flex;flex-direction:column;gap:calc(var(--u)*1);overflow:hidden}
+.words blockquote{margin:0;font:500 max(17px,calc(var(--u)*1.9))/1.34 Inter,sans-serif;color:var(--ink);border-left:3px solid var(--mint);padding-left:calc(var(--u)*1.4)}
+#k-rule.raw{font-size:max(15px,calc(var(--u)*1.25))}
+#k-oid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--faint)}
 .ticker{grid-column:1/-1;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:calc(var(--u)*.9) 0;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .ticker-in{display:inline-flex;gap:calc(var(--u)*2.4);animation:tick 70s linear infinite;font:500 max(14px,calc(var(--u)*1.25)) Inter,sans-serif;color:var(--mute)}
 .ticker b{color:var(--ink);font-weight:600}
@@ -85,7 +87,7 @@ svg text{font-family:Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke
 .ev .when{font:600 max(13px,calc(var(--u)*1.1)) Inter;color:var(--mute)}
 .ev h3{margin:0;font:700 max(17px,calc(var(--u)*1.7))/1.15 "Space Grotesk"}
 .ev .plain{font:500 max(16px,calc(var(--u)*1.5))/1.35 Inter,sans-serif;color:var(--ink)}
-.ev blockquote{margin:0;font-size:max(13px,calc(var(--u)*1.05));line-height:1.45;color:var(--mute);border-left:2px solid var(--line);padding-left:calc(var(--u)*1)}
+.ev blockquote{margin:0;font-size:max(13px,calc(var(--u)*1.15));line-height:1.45;color:var(--mute);border-left:2px solid var(--line);padding-left:calc(var(--u)*1)}
 .ev .num{margin-top:auto}
 .moral{margin-top:calc(var(--u)*1.8);font:600 max(17px,calc(var(--u)*1.8)) "Space Grotesk";color:var(--mint)}
 /* 5 judge */
@@ -94,7 +96,7 @@ svg text{font-family:Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke
 .sq i{aspect-ratio:1;border-radius:2px;border:1px solid var(--line)}
 .sq i.k{background:var(--coral);border-color:var(--coral)}
 .sq i.rm{background:#4a4e5a;border-color:#4a4e5a}
-.sq i.rc{background:#2c2f39;border-color:#3a3d48}
+.sq i.rc{background:#7f9cf5;border-color:#7f9cf5}
 .sq i.p{background:var(--mint);border-color:var(--mint);box-shadow:0 0 calc(var(--u)*1) var(--mint)}
 .legend{display:grid;grid-template-columns:auto auto 1fr;gap:calc(var(--u)*.5) calc(var(--u)*1);align-items:center;margin-top:calc(var(--u)*1.6);font-size:max(14px,calc(var(--u)*1.25))}
 .legend i{display:inline-block;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:2px;border:1px solid var(--line)}
@@ -109,11 +111,30 @@ svg text{font-family:Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke
 .split{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*.6)}
 .split .panel p:first-child{font:700 max(16px,calc(var(--u)*1.55))/1.25 "Space Grotesk"}
 /* 8 broke */
+.mach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*1.2) calc(var(--u)*1.6);align-content:center;align-items:start}
+.mach h3{margin:0 0 calc(var(--u)*.2);font:700 max(15px,calc(var(--u)*1.4)) "Space Grotesk",sans-serif;color:var(--mute)}
+.mach .col{display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
+.job{display:flex;justify-content:space-between;gap:.8em;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.55) calc(var(--u)*.9);font-size:max(13px,calc(var(--u)*1.15));line-height:1.3}
+.job b{font-weight:600;color:var(--ink)}
+.job span{flex:none;color:var(--mute);white-space:nowrap;font-size:.9em}
+.guards{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.8) calc(var(--u)*1.6);margin-top:calc(var(--u)*.8)}
+.guard{border:1px solid var(--mint);border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.8) calc(var(--u)*.9)}
+.guard b{display:block;color:var(--mint);font:700 max(15px,calc(var(--u)*1.3)) "Space Grotesk",sans-serif}
+.guard span{display:block;color:var(--mute);font-size:max(13px,calc(var(--u)*1.12));line-height:1.35;margin-top:.3em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.8);align-content:center}
+.three .panel{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);padding:calc(var(--u)*2)}
+.three h3{margin:0;font:700 max(20px,calc(var(--u)*2.1))/1.15 "Space Grotesk",sans-serif;color:var(--mint)}
+.rules{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--u)*1.5) calc(var(--u)*3);align-content:center;align-items:center}
+.rules .hd{font-size:max(13px,calc(var(--u)*1.15));color:var(--mute)}
+.rules blockquote{margin:0;font:600 max(18px,calc(var(--u)*1.85))/1.3 "Space Grotesk",sans-serif;border-left:3px solid var(--mint);padding-left:calc(var(--u)*1.4)}
+.rules cite{display:block;margin-top:.5em;font:400 max(14px,calc(var(--u)*1.25)) Inter,sans-serif;color:var(--mute);font-style:normal}
+.rules .f{color:var(--mint);font-size:max(16px,calc(var(--u)*1.6));line-height:1.4}
+.rules>blockquote,.rules>.f{padding-bottom:calc(var(--u)*1.4)}
 .broke{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*1.1) calc(var(--u)*2.4);align-content:center}
 .broke .d{font:700 max(17px,calc(var(--u)*1.9)) "Space Grotesk";white-space:nowrap;color:var(--mute)}
 .broke .x{color:var(--ink)}
 .broke .f{color:var(--mint)}
-.broke .hd{font-size:max(12px,calc(var(--u)*1));color:var(--faint)}
+.broke .hd{font-size:max(13px,calc(var(--u)*1.15));color:var(--mute)}
 .broke>div{padding-bottom:calc(var(--u)*1.1);border-bottom:1px solid var(--line)}
 /* 9 next */
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:calc(var(--u)*3);align-content:center}
@@ -130,9 +151,9 @@ svg text{font-family:Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke
 .qr svg{display:block;width:100%;height:auto}
 .qr p{color:#0b0b10;text-align:center;font:600 max(14px,calc(var(--u)*1.3)) Inter;margin-top:calc(var(--u)*1)}
 /* questions */
-.qmenu{position:fixed;inset:0;background:rgba(11,11,16,.96);z-index:9;display:grid;place-items:center;padding:calc(var(--u)*5)}
+.qmenu{position:fixed;inset:0;background:var(--bg);z-index:9;display:grid;place-items:center;padding:calc(var(--u)*5)}
 .qmenu[hidden]{display:none}
-.qmenu ol{list-style:none;margin:calc(var(--u)*2) 0 0;padding:0;display:grid;gap:calc(var(--u)*.8);min-width:min(90vw,calc(var(--u)*70))}
+.qmenu ol{list-style:none;margin:calc(var(--u)*2) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:calc(var(--u)*.9) calc(var(--u)*1.6);width:min(92vw,calc(var(--u)*88))}
 .qmenu button{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:500 max(17px,calc(var(--u)*1.7)) Inter;padding:calc(var(--u)*1) calc(var(--u)*1.4);border-radius:calc(var(--u)*.6);cursor:pointer;display:grid;grid-template-columns:calc(var(--u)*3) 1fr}
 .qmenu button:hover,.qmenu button:focus-visible{border-color:var(--mint);outline:none}
 .qmenu button span{color:var(--mint);font-weight:700}
@@ -160,7 +181,8 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
   .live-grid,.why,.judge,.score,.work,.next,.ask,.qa{grid-template-columns:minmax(0,1fr)}
   .route,.tl{grid-template-columns:minmax(0,1fr);gap:22px}
   .route::before,.token,.tl::before,.ev::before{display:none}
-  .broke{grid-template-columns:minmax(0,1fr)}
+  .broke,.rules,.mach,.guards,.three{grid-template-columns:minmax(0,1fr)}
+  .rules .hd{display:none}
   .broke .hd{display:none}
   .fig{min-height:240px}
   .sq{grid-template-columns:repeat(25,1fr)}
@@ -189,10 +211,11 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     <div class="panel words">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1em;flex-wrap:wrap"><p class="s">Its last trade</p><p class="clock" id="clock"></p></div>
       <p class="num md" id="k-trade">–</p>
-      <p class="s" id="k-rulewho">The rule it followed, written by Claude:</p>
+      <p class="s" id="k-rulewho">Why? A rule Claude wrote:</p>
       <blockquote id="k-rule">–</blockquote>
-      <p class="s" id="k-note"></p>
-      <p class="s" style="margin-top:auto">Bybit's practice account: fake money, real prices. Real money stays locked until I switch it on.</p>
+      <p class="s room" id="k-raw"></p>
+      <p class="s room" id="k-oid"></p>
+      <p class="s" style="margin-top:auto">Fake money, real prices. Real money stays locked until I switch it on.</p>
     </div>
     <div class="ticker" aria-label="Positions open now"><div class="ticker-in" id="ticker"></div></div>
   </div>
@@ -207,7 +230,7 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
   <div class="why">
     <div style="display:flex;flex-direction:column;gap:calc(var(--u)*2)">
       <p class="big">So I'm training an AI to not trade like me.</p>
-      <p class="t m">It writes its ideas down before it trades, tests them on real prices, and drops what the numbers kill. A human trader can't do that a thousand times a month. A machine can.</p>
+      <p class="t m">Anyone can ask an AI for a trading idea. The hard part is knowing whether the idea is true before real money is on the line. So I built the machine that checks: every idea is written down first, traded with fake money, and dropped when the numbers kill it.</p>
     </div>
     <div class="room" style="display:flex;flex-direction:column;gap:8px;height:100%">
       <div class="fig" id="fig-hand" style="flex:1;min-height:calc(var(--u)*26)"></div>
@@ -222,7 +245,7 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
   <div class="route">
     <div class="token" aria-hidden="true"></div>
     <div class="st"><span class="n">1</span><span class="tag">code</span><h3>Watch</h3><p class="num md" id="l-coins">–</p><p class="s">coins every 15 minutes: prices, money flowing in and out, and which way the crowd is betting</p></div>
-    <div class="st ai"><span class="n">2</span><span class="tag">Claude</span><h3>Write</h3><p class="num md mint" id="l-ideas">–</p><p class="s">rules written since 23 September, each an exact "if this, then trade" with its exit</p></div>
+    <div class="st ai"><span class="n">2</span><span class="tag">Claude</span><h3>Write</h3><p class="num md mint" id="l-ideas">–</p><p class="s">rules, written in <span id="l-runs">1,589</span> runs with nobody at the keyboard. Each is an exact "if this, then trade"</p></div>
     <div class="st"><span class="n">3</span><span class="tag">code</span><h3>Test</h3><p class="num md" id="l-studies">–</p><p class="s">history tests: each rule replayed on up to two years of past prices</p></div>
     <div class="st"><span class="n">4</span><span class="tag">code</span><h3>Trade</h3><p class="num md" id="l-orders">–</p><p class="s" id="l-orders-s">practice trades, each risking about 0.5% with its stop-loss held by the exchange</p></div>
     <div class="st"><span class="n">5</span><span class="tag">code</span><h3>Judge</h3><p class="num md" id="l-twins">–</p><p class="s">fake "twin" trades on random coins at the same moment, to tell skill from luck</p></div>
@@ -231,7 +254,44 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
 </section>
 
 <!-- 4 LESSON -->
-<section class="screen" id="lesson" data-n="4">
+<section class="screen" id="machine" data-n="4">
+  <div><h2 class="long">Behind those five steps: <span id="m-jobs">18</span> programs on this laptop, day and night.</h2>
+  <p class="t m" style="margin-top:calc(var(--u)*1)"><span id="m-lines">213,000</span> lines of code · <span id="m-mig">250</span> database changes · <span id="m-tests">183</span> test files · <span id="m-candles">20.7</span> million price candles stored</p></div>
+  <div class="mach">
+    <div class="col"><h3>Watch</h3>
+      <div class="job"><b>Live market feed</b><span>always on</span></div>
+      <div class="job"><b>Price, money-flow and crowd history</b><span>hourly</span></div>
+      <div class="job"><b>Real buy and sell quotes</b><span>every 60 s</span></div>
+      <div class="job"><b>Binance and Upbit announcements</b><span>every 5–15 s</span></div>
+      <div class="job"><b>8 more exchanges' announcements</b><span>every 60 s</span></div>
+    </div>
+    <div class="col"><h3>Think (Claude)</h3>
+      <div class="job"><b>Writes and reviews trading rules</b><span>hourly</span></div>
+      <div class="job"><b>Ranks the 40 most-traded coins</b><span>every 8 h</span></div>
+      <div class="job"><b>Sealed forecasts, scored later</b><span>every 8 h</span></div>
+    </div>
+    <div class="col"><h3>Trade</h3>
+      <div class="job"><b>Every rule checked on every coin</b><span>every 15 min</span></div>
+      <div class="job"><b>Order desk: places trades, checks every stop</b><span>every 60 s</span></div>
+      <div class="job"><b>The announcement rule</b><span>every 30 s</span></div>
+      <div class="job"><b>A slow trend rule</b><span>every 5 min</span></div>
+    </div>
+    <div class="col"><h3>Judge and report</h3>
+      <div class="job"><b>Scorekeeper: why each rule won or lost</b><span>hourly</span></div>
+      <div class="job"><b>Shadow results for every announcement</b><span>every 10 min</span></div>
+      <div class="job"><b>Phone bridge: alarms and commands</b><span>always on</span></div>
+    </div>
+    <div class="guards">
+      <p class="t" style="grid-column:1/-1">Four guards, each built after it broke silently:</p>
+      <div class="guard"><b>Money guard</b><span>May: pay-per-call AI spent $57 in one evening</span></div>
+      <div class="guard"><b>Heartbeat check · every 6 h</b><span>September: the cloud database was off for 11+ days and nothing told me</span></div>
+      <div class="guard"><b>Restart watchdog · every 60 s</b><span>October: the battery died 5 times in 6 days</span></div>
+      <div class="guard"><b>Clock guard · every 60 s</b><span>November: the clock ran 11 h 44 min slow; Bybit refused 4 days of orders</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="lesson" data-n="5" data-quiet="1">
   <div><h2 class="long">It learned a lesson from a loss. Then a test on 257 past cases said the lesson didn't pay.</h2></div>
   <div style="align-self:center">
     <div class="tl">
@@ -241,13 +301,13 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
       <div class="ev"><p class="when">23 Sep, 20:50</p><h3>The test</h3><p class="plain">A version of the "weaker second top" idea, replayed on 257 past cases from 180 days. It didn't pay.</p><blockquote>Claude dropped the idea itself the next day. Since then, only the machine's numbers may close an idea.</blockquote><p class="s">Average after costs.</p><p class="num md coral">−0.06R</p></div>
     </div>
     <p class="moral">Two trades are a story. 257 past cases are a test.</p>
-    <p class="s" style="margin-top:calc(var(--u)*.8)">R = one unit of risk: what a trade loses if it hits its stop-loss (about 0.5% of the account). +1R wins that much; −1R loses it.</p>
+    <p class="t m" style="margin-top:calc(var(--u)*.8)">R = one unit of risk: what a trade loses if it hits its stop-loss (about 0.5% of the account). +1R wins that much; −1R loses it.</p>
   </div>
 </section>
 
 <!-- 5 JUDGE -->
-<section class="screen" id="judge" data-n="5">
-  <div><h2>Claude is not allowed to grade its own ideas.</h2></div>
+<section class="screen" id="judge" data-n="6">
+  <div><h2 id="j-h">153 ideas dead so far. One alive, on trial.</h2></div>
   <div class="judge">
     <div>
       <p class="s" style="margin-bottom:calc(var(--u)*1)">Every rule Claude has written, one square each, and what the machine decided</p>
@@ -256,90 +316,103 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     </div>
     <div style="display:flex;flex-direction:column;gap:calc(var(--u)*1.4)">
       <div class="panel sealed">
-        <p class="s">Separately, I searched 34 families of ideas with a sealed test: run once, on data the idea had never seen. One passed.</p>
+        <p class="s">A different search, by me: 34 families of ideas, each put to a sealed test (run once, on data the idea had never seen). One passed.</p>
         <p class="num mint" style="margin:calc(var(--u)*.6) 0">+0.54R</p>
         <p class="t">a trade after costs, on 78 sealed trades. It reacts to exchange announcements.</p>
       </div>
-      <p class="t m">Live since 10 October: <b class="nw" id="j-notice">–</b>. Far too few to say anything yet. It fires a few times a month and needs 100 live results before real money: about two years.</p>
-      <p class="s">When Claude once closed 28 of its own rules too early, I made the database refuse it. Only the machine's numbers close a rule now.</p>
+      <p class="t m">Live since 10 October: <b class="nw" id="j-notice">–</b>. Far too few to say anything. 1 of 34 can be luck. That is why it needs 100 live results before real money.</p>
     </div>
   </div>
 </section>
 
 <!-- 6 SCORE -->
-<section class="screen" id="score" data-n="6">
-  <div><h2>It is not profitable yet. Here is the real number.</h2></div>
+<section class="screen" id="score" data-n="7">
+  <div><h2>It is not profitable yet. Here is the real number.</h2><p class="t mint" style="margin-top:calc(var(--u)*1.1)">I don't have a winning strategy yet. I have a machine that kills losing ones with fake money.</p></div>
   <div class="score">
     <div class="fig" id="fig-eq"></div>
     <div class="facts">
       <div><p class="s">Practice account today, from $10,000 on 23 September</p><p class="num coral" id="s-eq">–</p></div>
       <div><p class="s">Average result per closed trade, after fees and funding</p><p class="num md" id="s-r">–</p><p class="s" id="s-n"></p></div>
-      <div><p class="s">Fees and funding paid, on a $10,000 account</p><p class="num md" id="s-fee">–</p><p class="s" id="s-pre"></p></div>
-      <div><p class="s">Real money lost</p><p class="num md mint">€0</p></div>
+      <div><p class="s">Fees, and funding (the cost of holding a futures bet), on a $10,000 account</p><p class="num md" id="s-fee">–</p><p class="s" id="s-pre"></p></div>
+      <div><p class="s">Real money lost trading</p><p class="num md mint">€0</p></div>
     </div>
   </div>
 </section>
 
 <!-- 7 WORK -->
-<section class="screen" id="q-size" data-q="2">
-  <div><p class="qtag">Question</p><h2>How much did you build?</h2><p class="t" style="margin-top:calc(var(--u)*1.2)" id="w-h">238 days, 945 commits, and I'm not a programmer.</p></div>
-  <div class="work">
-    <div class="figs" style="grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))">
-      <div><p class="num md" id="w-lines">–</p><p class="s">lines of code</p></div>
-      <div><p class="num md" id="w-mig">–</p><p class="s">changes to the database design</p></div>
-      <div><p class="num md" id="w-db">–</p><p class="s" id="w-db-s">of market data on this laptop</p></div>
-      <div><p class="num md" id="w-jobs">–</p><p class="s">programs running on this laptop, day and night</p></div>
-      <div><p class="num md mint">€0</p><p class="s" id="w-ai">API bill: Claude runs inside my Claude Max subscription</p></div>
-      <div><p class="num md" id="w-dir">–</p><p class="s">written records of my rulings, which every session must follow</p></div>
-    </div>
+<section class="screen" id="funds" data-n="8">
+  <div><h2 class="long">I'm not trying to beat hedge funds. I'm trying to beat my own hand.</h2></div>
+  <div class="three">
+    <div class="panel"><h3>Big money can't fit here</h3><p class="t">A $100 million fund can't trade a coin whose whole day is a few million dollars. A small account can. The one rule that passed its sealed test lives exactly there.</p></div>
+    <div class="panel"><h3>The bar is the small trader</h3><p class="t">The EU regulator found that <span class="nw">74–89%</span> of small traders' accounts lose money on leveraged trading. I was one of them for three years. That is what the machine has to beat.</p><p class="s" style="margin-top:auto">Source: ESMA, 2018, CFD accounts.</p></div>
+    <div class="panel"><h3>If it's impossible, I find out for €0</h3><p class="t">Every idea has to die on fake money first: <span id="f-dead">153</span> dead so far. Real money lost trading: €0. That proof is what eight months of work bought.</p></div>
   </div>
 </section>
 
-<!-- 8 BROKE -->
-<section class="screen" id="broke" data-n="7">
-  <div><h2 class="long">Four times it broke silently, and what I built so it can't happen again.</h2></div>
+<section class="screen" id="rules" data-n="9" data-quiet="1">
+  <div><h2 class="long">Claude wrote the code. I wrote the rules Claude can't break.</h2><p class="t" style="margin-top:calc(var(--u)*1.1)">Three years of trading by hand chose what it watches: money flow, the crowd, forced sell-offs.</p></div>
+  <div class="rules">
+    <div class="hd">What I said or caught</div><div class="hd">What the machine does now</div>
+    <blockquote>&ldquo;…not only you are fooling me, but you are fooling yourself…&rdquo;<cite>6 October, when the AI wrote &ldquo;no edge&rdquo; after a single test</cite></blockquote>
+    <div class="f">A result may only claim what was actually tested. A check at every save refuses a report that says more.</div>
+    <blockquote>&ldquo;I will not give AI access to real money until our system is profitable.&rdquo;<cite>19 September</cite></blockquote>
+    <div class="f">Real-money orders are blocked in the code, three times over. Only I can switch them on.</div>
+    <blockquote>An audit I ordered found Claude had closed 28 of its own ideas after about two trades each.<cite>27 September</cite></blockquote>
+    <div class="f">The database now refuses it. Only the machine's numbers can close an idea.</div>
+    <p class="s" style="grid-column:1/-1"><span id="r-dir">31</span> written rulings in all. These are not prompts: code and the database enforce them.</p>
+  </div>
+</section>
+
+<section class="screen" id="q-broke" data-q="4" data-quiet="1">
+  <div><p class="qtag">Question</p><h2>What went wrong along the way?</h2><p class="t" style="margin-top:calc(var(--u)*1)">It broke silently four times. Each time I built a guard.</p></div>
   <div class="broke">
     <div class="hd">When</div><div class="hd">What broke</div><div class="hd">What I built</div>
-    <div class="d">27 May</div><div class="x">The paid AI spent 57 dollars in one evening.</div><div class="f">A money guard: paid AI capped at zero. It refuses rather than spends.</div>
+    <div class="d">27 May</div><div class="x">The paid AI spent 57 dollars in one evening.</div><div class="f">A money guard: pay-per-call AI capped at zero. Claude runs on my flat subscription.</div>
     <div class="d">September</div><div class="x">The cloud database was switched off. The machine was dead for at least 11 days and nothing told me.</div><div class="f">Moved the whole machine onto this laptop, with alarms that text my phone.</div>
     <div class="d">October</div><div class="x">The laptop battery died five times in six days.</div><div class="f">Watchdogs that restart everything, and every outage measured.</div>
     <div class="d">21–25 Nov</div><div class="x">The laptop clock ran 11 h 44 min slow. Bybit refused every order for four days.</div><div class="f">A clock guard that texts my phone within two minutes. 395,606 records repaired and checked.</div>
   </div>
 </section>
 
-<!-- 9 NEXT -->
-<section class="screen" id="next" data-n="8">
-  <div><h2>What moved, and what's next.</h2></div>
+<!-- NEXT -->
+<section class="screen" id="next" data-n="10" data-quiet="1">
+  <div><h2 class="long">Since April, every turn was forced by a result.</h2></div>
   <div class="next">
     <div>
-      <h3>Moved</h3>
+      <h3>How I got here</h3>
       <ol>
-        <li><b>23 Sep</b><span>Claude starts trading the practice account by itself.</span></li>
-        <li><b>10 Oct</b><span>The first rule passes a sealed test.</span></li>
-        <li><b>25 Oct</b><span>One of Claude's own rules passes the machine's first check. Now on live trial.</span></li>
+        <li><b>April</b><span>Built a scanner that sent me trade signals from well-known chart setups.</span></li>
+        <li><b>6 Aug</b><span>Graded 140,895 simulated trades of those setups on 717 coins. Every setup came out negative.</span></li>
+        <li><b>19 Sep</b><span>Three years by hand, and I still lose it all on day six. From here, the machine must prove every idea.</span></li>
+        <li><b>23 Sep</b><span>Claude starts writing rules and trading the practice account: <span id="n-orders">4,638</span> trades since.</span></li>
+        <li><b>10 Oct</b><span>The first rule passes a sealed test: +0.54R a trade on 78 unseen trades.</span></li>
       </ol>
     </div>
     <div>
       <h3>Next</h3>
       <ol>
-        <li><b>December</b><span>Move the machine to a 5-euro server. No more battery deaths.</span></li>
+        <li><b>December</b><span>Move the machine to a 5-euro server, so a dead battery can't stop it.</span></li>
+        <li><b>Weeks</b><span>One of Claude's own rules is on live trial. The machine confirms or kills it after 20 fresh results.</span></li>
         <li><b>31 Dec</b><span>Decision report: which ideas live and which die.</span></li>
-        <li><b>~2 years</b><span>The announcement rule needs 100 live results before real money (16 weeks is only the minimum). It fires a few times a month: 5 so far.</span></li>
-        <li><b>Then</b><span>Real money, only after it passes the go-live bar I wrote on 27 September, and only when I switch it on.</span></li>
+        <li><b>2027</b><span>The announcement rule collects its 100 live results. It fires a few times a month.</span></li>
+        <li><b>Then</b><span>If a rule passes the bar I wrote on 27 September: real money, mine first and small, switched on only by me. If it keeps passing: partners' capital, under EU rules.</span></li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 10 ASK -->
-<section class="screen" id="ask" data-n="9">
+<section class="screen" id="ask" data-n="11">
   <div><h2>Let me in, and hold me to my numbers.</h2></div>
   <div class="ask">
+    <div>
     <ol>
       <li><span>1</span><span>A seat in the Founders Hub.</span></li>
       <li><span>2</span><span>One introduction to someone who has built in quant trading, fintech or EU crypto rules.</span></li>
       <li><span>3</span><span>In January I show you the 31 December report: what passed, what died, and why.</span></li>
     </ol>
+    <p class="t" style="margin-top:calc(var(--u)*2.6)"><span class="mint">What I bring:</span> one session for the Hub on running Claude with nobody at the keyboard: <span id="a-runs">1,589</span> runs, what broke, what it costs.</p>
+    </div>
     <div class="qr"><div id="qr"></div><p id="qr-url">janbernardas.github.io</p></div>
   </div>
 </section>
@@ -360,7 +433,7 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     </ul>
   </div>
 </section>
-<section class="screen" id="q-business" data-q="3">
+<section class="screen" id="q-business" data-q="2">
   <div><p class="qtag">Question</p><h2>Is this a business?</h2></div>
   <div class="qa">
     <ul class="t">
@@ -369,10 +442,11 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     </ul>
     <ul class="t">
       <li>If it never passes, the machine still did its job: it told me the truth cheaply, with practice money, before I risked real money.</li>
+      <li>Trading other people's money needs EU licences. That is why my second ask is an introduction.</li>
     </ul>
   </div>
 </section>
-<section class="screen" id="q-verdict" data-q="4">
+<section class="screen" id="q-verdict" data-q="3" data-label="The rule that passed: when is the verdict?">
   <div><p class="qtag">Question</p><h2 class="long">Your one winner has 5 live trades. When do you get a verdict, and when does it die?</h2></div>
   <div class="qa">
     <ul class="t">
@@ -385,20 +459,7 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     </ul>
   </div>
 </section>
-<section class="screen" id="q-funds" data-q="5">
-  <div><p class="qtag">Question</p><h2>Why would this work when big funds exist?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>Maybe it won't. That's exactly what the tests are for, and most ideas have failed them.</li>
-      <li>Where a small trader can still win: small coins, and the minutes after an exchange announcement. Too small for big money to bother with.</li>
-    </ul>
-    <ul class="t">
-      <li>The one rule that passed its sealed test lives exactly there.</li>
-      <li>I won't call it an edge until it passes again on live trades.</li>
-    </ul>
-  </div>
-</section>
-<section class="screen" id="q-risk" data-q="6">
+<section class="screen" id="q-risk" data-q="5">
   <div><p class="qtag">Question</p><h2>What about real money and risk?</h2></div>
   <div class="qa">
     <ul class="t">
@@ -411,7 +472,7 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     </ul>
   </div>
 </section>
-<section class="screen" id="q-fees" data-q="7">
+<section class="screen" id="q-fees" data-q="6" data-label="Why trade so much if fees eat the profit?">
   <div><p class="qtag">Question</p><h2 class="long">If fees eat the profit, why does it trade 50 times a day?</h2></div>
   <div class="qa">
     <ul class="t">
@@ -424,7 +485,7 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     </ul>
   </div>
 </section>
-<section class="screen" id="q-cost" data-q="8">
+<section class="screen" id="q-cost" data-q="7">
   <div><p class="qtag">Question</p><h2>What does it cost to run?</h2></div>
   <div class="qa">
     <ul class="t">
@@ -437,7 +498,7 @@ body.public .why{grid-template-columns:minmax(0,1fr)}
     </ul>
   </div>
 </section>
-<section class="screen" id="q-claude" data-q="9">
+<section class="screen" id="q-claude" data-q="8">
   <div><p class="qtag">Question</p><h2>How does Claude trade by itself?</h2></div>
   <div class="qa">
     <ul class="t">
@@ -459,7 +520,7 @@ env -i … claude -p \
   --json-schema "$SCHEMA" &lt; board.txt</pre>
   </div>
 </section>
-<section class="screen" id="q-crypto" data-q="10">
+<section class="screen" id="q-crypto" data-q="9">
   <div><p class="qtag">Question</p><h2>Why crypto, and why Bybit?</h2></div>
   <div class="qa">
     <ul class="t">
@@ -489,6 +550,7 @@ env -i … claude -p \
 </div>
 
 <script src="snapshot.js"></script>
+<script src="gloss.js"></script>
 <script>
 {
 const S = window.SNAPSHOT || {};
@@ -515,7 +577,29 @@ function ago(t) {
   return h < 48 ? h + " h " + (m % 60) + " min ago" : Math.round(h / 24) + " days ago";
 }
 function firstSentence(s) { return s ? s.split(/(?<=[.!?])\s+(?=[A-Z0-9])/)[0] : ""; }
-function trimRule(s) { if (!s) return "–"; return s.length > 230 ? s.slice(0, s.lastIndexOf(" ", 226)) + " …" : s; }
+function trimRule(s) { if (!s) return "–"; return s.length > 200 ? s.slice(0, s.lastIndexOf(" ", 196)) + " …" : s; }
+const GLOSS = {
+  "stock-perp-offhours-drop-continuation-short": "When a stock's crypto contract falls more than 2% overnight, before the US market opens, bet the fall continues.",
+  "leader-shorts-pay-oi-builds-fade-short": "When a coin outruns the market while new money keeps betting against it, bet the rally fades.",
+  "oversold-longs-pay-bounce-long": "When a coin has been sold very hard and buyers are still paying to hold on, bet on a bounce.",
+  "runner-oi-backed-continuation-long": "When a coin is up over 30% in three days and new money is still coming in, bet it keeps running.",
+  "discount-oi-exit-washout-mirror-short": "When a coin's futures trade below its real price and holders are leaving, bet it keeps falling.",
+  "riskoff-day-broad-hour-pop-alt-turn-long": "On a red day, when almost every coin turns up in the same hour, bet the bounce continues.",
+  "retail-short-above-4h-ema-btc-weak-long": "When a coin stays strong while Bitcoin is weak and the crowd bets against it, bet it climbs further.",
+  "perp-cheap-all-day-red-bar-follow-short": "When a coin's futures have traded below its real price all day and it is still falling, bet it falls more.",
+  "discount-rise-oi-pile-fade-short": "When a coin rises but fresh money piles in to bet against it, bet the rise fades.",
+  "short-liq-bar-perp-discount-fade-short": "When a coin jumps only because losing bets were force-closed, bet the jump is given back.",
+  "discount-but-longs-still-paid-short": "When a coin's futures have traded below its real price for 12 hours, bet the selling continues.",
+  "neg-funding-retail-long-big-pop-short": "When small traders buy a coin that big players keep betting against, and it pops, bet the pop is sold.",
+  "broad-up-day-oi-shed-laggard-short": "On a day when most coins rise, a coin that falls behind while money leaves it: bet it keeps lagging.",
+  "4h-overbought-retail-short-weak-mkt-long": "When a coin runs hot in a weak market and the crowd bets against it, bet it keeps running.",
+  "solo-flush-btc-up-oi-exit-continuation-short": "When one coin drops alone while Bitcoin rises and money leaves it, bet the drop continues.",
+  "btc-weak-alt-overbought-hot-vol-long": "When one coin is being bought hard against a weak market, bet its strength continues.",
+  "oi-doubling-neg-funding-pump-8h-short": "When a coin pumps on a flood of borrowed money, bet the pump fades.",
+  "runner-rollover-oi-exit-short": "When a coin that ran up 30% turns down and its holders start leaving, bet it gives the gains back.",
+  "broad-red-hour-rich-perp-holds-long": "In an hour when almost everything falls, a coin that buyers still pay up for: bet it holds up.",
+  "laggard-shorts-pay-oi-builds-short": "When a coin falls behind the market and new money keeps betting against it, bet it keeps lagging.",
+};
 function trimRead(s) {
   if (!s) return "–";
   const parts = s.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
@@ -539,10 +623,13 @@ function render() {
   if (la) {
     set("k-trade", la.s.replace(/USDT$/, "") + " " + la.side.toLowerCase() + " · " + (mode === "live" ? ago(la.at) : hm(la.at) + ", " + dm(la.at)));
     const dd = Math.round((new Date(la.at) - new Date(la.rule_at)) / 86400000);
-    set("k-rulewho", "It followed this rule, written by Claude on " + dm(la.rule_at) + (dd >= 2 ? " (" + dd + " days earlier)" : "") + ":");
-    set("k-rule", "\u201C" + trimRule(la.rule) + "\u201D");
+    const g = GLOSS[la.idea] || (window.GLOSS_EXTRA || {})[la.idea];
+    set("k-rulewho", "Why? A rule Claude wrote on " + dm(la.rule_at) + (dd >= 2 ? ", " + dd + " days earlier" : "") + (g ? ". In plain words:" : ":"));
+    $("k-rule").classList.toggle("raw", !g);
+    set("k-rule", g ? g : (S.public ? "One of the " + fmt(D.ideas) + " rules Claude has written." : "\u201C" + trimRule(la.rule) + "\u201D"));
+    set("k-raw", "");
+    set("k-oid", la.oid ? "Bybit's order ID: " + la.oid : "");
   }
-  if (D.ai_last) set("k-note", "Claude's own note on the market at " + hm(D.ai_last.at) + ": \u201C" + firstSentence(D.ai_last.read) + "\u201D");
   const tk = $("ticker"); tk.textContent = "";
   const chips = op.length ? op : [];
   for (let r = 0; r < 2; r++) for (const p of chips) {
@@ -555,24 +642,29 @@ function render() {
   // 3 loop
   set("l-coins", fmt(D.scan_coins));
   set("l-ideas", fmt(D.ideas));
+  set("l-runs", fmt(D.ai_cycles_ok)); set("a-runs", fmt(D.ai_cycles_ok));
+  set("m-jobs", fmt(D.jobs || 18)); set("m-lines", fmt(Math.round((g.lines || 213000) / 1000) * 1000)); set("m-mig", fmt(g.migrations || 250)); set("m-tests", fmt(g.tests || 183));
+  if (D.candles) set("m-candles", (D.candles / 1e6).toFixed(1));
   set("l-studies", fmt(D.studies));
-  set("l-orders", fmt(D.orders_total));
+  set("l-orders", fmt(D.orders_total)); set("n-orders", fmt(D.orders_total));
   set("l-orders-s", "practice trades on " + fmt(D.coins_traded) + " coins, each risking about 0.5% with its stop-loss held by the exchange");
   set("l-twins", D.twins ? (D.twins / 1e6).toFixed(1) + " M" : "–");
   // 5 judge
   const v = D.verdicts || {};
   const k = v.killed_machine || 0, rm = v.retired_machine || 0, rc = v.retired_model || 0, p = v.screened_machine || 0;
   const rest = Math.max(0, (D.ideas || 0) - k - rm - rc - p);
+  set("f-dead", fmt(k + rm + rc));
+  set("j-h", fmt(k + rm + rc) + " ideas dead so far. " + (p === 1 ? "One" : fmt(p)) + " alive, on trial.");
   const sq = $("sq"); sq.textContent = "";
   const cls = [["p", p], ["k", k], ["rm", rm], ["rc", rc], ["", rest]];
   for (const [c, n] of cls) for (let i = 0; i < n; i++) { const e = document.createElement("i"); if (c) e.className = c; sq.append(e); }
   const lg = $("legend"); lg.textContent = "";
-  const rows = [["p", p, "passed the machine's first screen, now on live trial"], ["k", k, "killed by the machine: lost after costs"], ["rm", rm, "retired by the machine: no proof after enough trades"], ["rc", rc, "dropped by Claude itself, before I locked that"], ["", rest, "no verdict yet: still collecting trades, or rewritten as a newer version"]];
+  const rows = [["p", p, "passed the machine's first check, now on live trial"], ["k", k, "killed by the machine: lost after costs"], ["rm", rm, "retired by the machine: no proof after enough trades"], ["rc", rc, "dropped by Claude itself, before I blocked that"], ["", rest, "no verdict yet: still collecting trades, or rewritten as a newer version"]];
   for (const [c, n, t] of rows) {
     const i = document.createElement("i"); if (c) i.className = c;
     const sw = document.createElement("span"); sw.className = "sq"; sw.style.display = "block";
     const sqi = document.createElement("i"); sqi.style.cssText = "display:block;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);min-width:12px;min-height:12px;border-radius:2px;border:1px solid var(--line)";
-    if (c === "p") sqi.style.background = "var(--mint)"; if (c === "k") sqi.style.background = "var(--coral)"; if (c === "rm") sqi.style.background = "#4a4e5a"; if (c === "rc") sqi.style.background = "#2c2f39";
+    if (c === "p") sqi.style.background = "var(--mint)"; if (c === "k") sqi.style.background = "var(--coral)"; if (c === "rm") sqi.style.background = "#4a4e5a"; if (c === "rc") sqi.style.background = "#7f9cf5";
     const b = document.createElement("b"); b.textContent = fmt(n);
     const s = document.createElement("span"); s.textContent = t;
     lg.append(sqi, b, s);
@@ -581,9 +673,9 @@ function render() {
   // 6 score
   if (D.equity_now) set("s-eq", "$" + fmt(D.equity_now.v));
   set("s-r", (D.mean_r_all > 0 ? "+" : "") + Number(D.mean_r_all).toFixed(2).replace("-", "−") + "R");
-  set("s-n", "over " + fmt(D.closed_n || D.orders_total) + " closed practice trades");
+  set("s-n", "About " + Math.round(Math.abs(D.mean_r_all) * 100) + " cents lost for every dollar it risks, over " + fmt(D.closed_n || D.orders_total) + " closed practice trades");
   if (D.fees_all != null && D.funding_all != null) set("s-fee", "$" + fmt(D.fees_all - Math.min(0, D.funding_all)));
-  if (D.pnl_all != null && D.fees_all != null && D.funding_all != null) { const pre = D.pnl_all + D.fees_all - D.funding_all; set("s-pre", "Before costs the trades made a small plus: " + (pre >= 0 ? "+$" : "−$") + fmt(Math.abs(pre)) + ". Fees ($" + fmt(D.fees_all) + ") and funding ($" + fmt(Math.abs(D.funding_all)) + ") turned it into " + (D.pnl_all < 0 ? "−$" : "+$") + fmt(Math.abs(D.pnl_all)) + "."); }
+  if (D.pnl_all != null && D.fees_all != null && D.funding_all != null) { const pre = D.pnl_all + D.fees_all - D.funding_all; set("s-pre", "Before costs the trades made a small plus: " + (pre >= 0 ? "+$" : "−$") + fmt(Math.abs(pre)) + ". Fees ($" + fmt(D.fees_all) + ") and funding ($" + fmt(Math.abs(D.funding_all)) + ") turned it into " + (D.pnl_all < 0 ? "−$" : "+$") + fmt(Math.abs(D.pnl_all)) + " on closed trades; the account also counts the trades still open. So a rule only passes if it wins after costs."); }
   // 7 work
   set("w-h", days + " days, " + fmt(g.commits || 945) + " commits, and I'm not a programmer. Claude wrote the code; I decided what it should do and what counts as proof.");
   set("w-lines", fmt(g.lines));
@@ -593,7 +685,7 @@ function render() {
   set("w-jobs", fmt(D.jobs || 18));
 
   set("w-dir", fmt(g.directives || 31));
-  set("q-dir", fmt(g.directives || 31));
+  set("q-dir", fmt(g.directives || 31)); set("r-dir", fmt(g.directives || 31));
   set("q-list", "Since September it has used " + fmt(D.list_usd) + " dollars' worth at list price, billed: " + fmt(D.billed_usd) + ".");
   // 10 ask
   if (S.qr_svg && !$("qr").firstChild) $("qr").innerHTML = S.qr_svg;
@@ -628,7 +720,8 @@ function drawEq() {
   el(s, "circle", { cx: x(last.t), cy: y(last.v), r: Math.max(5, u * .5), fill: "#ff8f80" });
   el(s, "text", { x: x(last.t) + 12, y: y(last.v) + 6, "font-size": fs(u * 1.3), style: "fill:#ff8f80;font-weight:700" }, "$" + fmt(last.v));
   const months = ["2026-10-01", "2026-11-01"].map((d) => new Date(d + "T00:00:00Z").getTime()).filter((t) => t > t0 && t < t1);
-  el(s, "text", { x: L, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, "Start");
+  el(s, "text", { x: L, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, "23 Sep");
+  el(s, "text", { x: x(t1) - u * 2.2, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, "today");
   for (const m of months) { el(s, "line", { x1: x(m), x2: x(m), y1: H - B, y2: H - B + 6, stroke: "#5b606c" }); if (x(m) - L > u * 6) el(s, "text", { x: x(m) - 14, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][new Date(m).getUTCMonth()]); }
   el(s, "line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#262833" });
 }
@@ -685,7 +778,7 @@ const qm = $("qmenu"), ql = $("qlist");
 QS.forEach((s, i) => {
   const li = document.createElement("li"), b = document.createElement("button");
   const n = document.createElement("span"); n.textContent = String((i + 1) % 10);
-  const t = document.createElement("em"); t.style.fontStyle = "normal"; t.textContent = s.querySelector("h2").textContent;
+  const t = document.createElement("em"); t.style.fontStyle = "normal"; t.textContent = s.dataset.label || s.querySelector("h2").textContent;
   b.append(n, t); b.addEventListener("click", () => { qm.hidden = true; show(MAIN.length + i); }); li.append(b); ql.append(li);
 });
 const stageMode = () => matchMedia("(min-width:900px) and (min-aspect-ratio:1/1)").matches;
@@ -705,7 +798,7 @@ addEventListener("keydown", (e) => {
   else if (k === "q" || k === "Q") { qm.hidden = false; const f = ql.querySelector("button"); if (f) f.focus(); }
   else if (k === "l" || k === "L") show(0);
   else if (k === "f" || k === "F") { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (_) { } }
-  else if (/^[1-9]$/.test(k) && +k <= MAIN.length) show(+k - 1);
+  else if (/^[0-9]$/.test(k)) { const mi = k === "0" ? MAIN.length - 1 : +k - 1; if (mi < MAIN.length) show(mi); }
 });
 $("prev").addEventListener("click", () => show(cur >= MAIN.length ? lastMain : cur - 1));
 $("nextb").addEventListener("click", () => show(cur >= MAIN.length ? lastMain + 1 : cur + 1));
@@ -723,12 +816,14 @@ async function pull() {
     const r = await fetch("data.json", { cache: "no-store", signal: ctl.signal }); clearTimeout(tm);
     if (!r.ok) throw new Error("http " + r.status);
     const j = await r.json(); if (j.error || !j.orders_total) throw new Error("no data");
-    D = { ...S, ...j }; mode = "live"; liveAt = Date.now();
-  } catch (_) { if (mode !== "live" || Date.now() - liveAt > 180000) { D = S; mode = "snapshot"; } }
+    D = { ...S, ...j }; S.built_at = j.now;
+    if (j.stale) mode = "snapshot"; else { mode = "live"; liveAt = Date.now(); }
+  } catch (_) { if (mode === "live" && Date.now() - liveAt > 180000) mode = "snapshot"; }
   render();
 }
 const start = ALL.findIndex((s) => "#" + s.id === location.hash);
 show(start >= 0 ? start : 0, false);
+if (location.hash === "#questions") qm.hidden = false;
 if (start > 0 && !stageMode()) ALL[start].scrollIntoView();
 render();
 pull();

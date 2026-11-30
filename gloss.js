@@ -1,1 +1,1 @@
-window.GLOSS_EXTRA = {"3day-cheap-perp-day-rally-fade-short":"When a coin's futures sit below its real price and it jumps over 5% in a day, bet the gains fade."};
+window.GLOSS_EXTRA = {"short-liq-bar-perp-discount-fade-short":"When a coin jumps as bets against it are force-closed while its futures trade below its real price, bet the jump is given back."};

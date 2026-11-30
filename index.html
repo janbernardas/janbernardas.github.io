@@ -6,506 +6,334 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Trading Copilot, live</title>
 <style>
-/* VOICE work shown as an occasion: a founder's proof, on a TV in a small room
-   IDEA the machine's own console: every screen is a pane of the running system, its numbers read from it
-   PICTURE one per screen: live tiles + ticker, the loop route, the lesson timeline, 370 verdict squares, the account curve, the commit climb
-   COLOUR night ground #0b0b10, white ink, mint #b8f5d0 for alive/kept, coral #ff8f80 for losses, cool greys
-   TYPE Space Grotesk (display) + Inter (text), both bundled so it works offline
-   LAYOUT a 16:9 stage scaled from one unit (1/100 of the width): headline across the top, picture beneath; phones stack the screens */
+/* VOICE occasion: a founder's show for serious entrepreneurs, on a TV
+   IDEA mission control of an autonomous trading lab: every screen is one statement and one moving instrument
+   PICTURE the live tape, 839 market lights, 371 strategies dying on screen, one number that passed, a locked gate
+   COLOUR near-black ground, white ink, mint for what is alive, coral for what was killed
+   TYPE Space Grotesk (display) + Inter (text), bundled for offline use
+   LAYOUT 16:9 stage from one unit (1/100 width): statement top-left in six words or fewer, instrument beneath; phones stack */
 @font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#0b0b10;--panel:#15161d;--line:#262833;--ink:#f4f5f7;--mute:#a3a8b3;--faint:#5b606c;--mint:#b8f5d0;--mint2:#6fe0a4;--coral:#ff8f80;--u:min(1vw,1.7778vh)}
+:root{color-scheme:dark;--bg:#06070a;--panel:#0e1016;--line:#20232d;--ink:#f5f6f8;--mute:#9da3b0;--faint:#565b68;--mint:#b8f5d0;--mint2:#5fe3a1;--coral:#ff7d6b;--u:min(1vw,1.7778vh)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 max(16px,calc(var(--u)*1.45))/1.45 Inter,system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 max(16px,calc(var(--u)*1.5))/1.4 Inter,system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+p,h1,h2,ol,ul{margin:0;padding:0}
 .stage{position:fixed;inset:0}
-.screen{position:absolute;inset:0;padding:calc(var(--u)*3.6) calc(var(--u)*5) calc(var(--u)*5.4);display:grid;grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u)*2.4);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.screen{position:absolute;inset:0;padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*6.4);display:flex;flex-direction:column;gap:calc(var(--u)*3);opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.screen::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 60% at 78% 38%,rgba(95,227,161,.09),transparent 70%);pointer-events:none}
+.screen.warm::before{background:radial-gradient(55% 60% at 30% 60%,rgba(255,125,107,.08),transparent 70%)}
+.screen>*{position:relative}
 .screen.on{opacity:1;visibility:visible}
-h1,h2{font:700 max(28px,calc(var(--u)*4.1))/1.06 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;max-width:24ch;text-wrap:balance}
-h2.long{font-size:max(26px,calc(var(--u)*3.4));max-width:34ch}
-p{margin:0}
-.t{font-size:max(16px,calc(var(--u)*1.5));color:var(--ink)}
-.m{color:var(--mute)}
-.s{font-size:max(13px,calc(var(--u)*1.2));color:var(--mute);line-height:1.4}
-.num{font:700 max(34px,calc(var(--u)*5.2))/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.num.md{font-size:max(26px,calc(var(--u)*3.3))}
-.mint{color:var(--mint)}.coral{color:var(--coral)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1.6) calc(var(--u)*1.8)}
-.row{display:grid;gap:calc(var(--u)*1.6)}
-.nw{white-space:nowrap}
-q{quotes:"\201C" "\201D"}
-code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-/* bottom bar */
-.bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--u)*3.6);display:flex;align-items:center;gap:calc(var(--u)*1.5);padding:0 calc(var(--u)*5);font-size:max(12px,calc(var(--u)*.95));color:var(--faint);z-index:5}
-.pill{display:inline-flex;align-items:center;gap:.5em;padding:.25em .8em;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.dot{width:.6em;height:.6em;border-radius:50%;background:var(--faint)}
-.live .dot{background:var(--mint2);box-shadow:0 0 0 0 rgba(111,224,164,.6);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,224,164,.55)}70%{box-shadow:0 0 0 .7em rgba(111,224,164,0)}100%{box-shadow:0 0 0 0 rgba(111,224,164,0)}}
-.prog{display:flex;gap:4px;flex:1;max-width:40%}
-.prog i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.h{font:700 max(34px,calc(var(--u)*6.2))/1.02 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em;max-width:22ch}
+.h.wide{max-width:none}
+.beat{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.screen.on .beat{opacity:1;transform:none}
+.screen:not(.on) .beat{transition:none}
+.mint{color:var(--mint)}.coral{color:var(--coral)}.dim{color:var(--faint)}
+.foot{margin-top:auto;color:var(--mute);font-size:max(15px,calc(var(--u)*1.55));max-width:70ch}
+.foot.big{color:var(--ink);font-size:max(17px,calc(var(--u)*2))}
+.mega{font:700 max(64px,calc(var(--u)*17))/.9 "Space Grotesk",sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pulse{display:inline-block;flex:none;width:.7em;height:.7em;border-radius:50%;background:var(--mint2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,227,161,.6)}70%{box-shadow:0 0 0 .9em rgba(95,227,161,0)}100%{box-shadow:0 0 0 0 rgba(95,227,161,0)}}
+.bar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--u)*3.4);display:flex;align-items:center;gap:calc(var(--u)*1.6);padding:0 calc(var(--u)*6);font-size:max(11px,calc(var(--u)*.9));color:var(--faint);z-index:5}
+.prog{display:flex;gap:5px;flex:1;max-width:30%}
+.prog i{flex:1;height:2px;background:var(--line)}
 .prog i.on{background:var(--mint)}
 .keys{margin-left:auto;white-space:nowrap}
-.nav{background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;font:inherit;padding:.2em .7em;cursor:pointer}
-.nav:hover{color:var(--ink);border-color:var(--faint)}
-/* 1 live */
-.live-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:calc(var(--u)*2);align-items:stretch}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.2)}
-.tile{display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*.8)}
-.clock{font:600 max(22px,calc(var(--u)*2.2))/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;color:var(--mute)}
-.words{display:flex;flex-direction:column;gap:calc(var(--u)*1);overflow:hidden}
-.words blockquote{margin:0;font:500 max(17px,calc(var(--u)*1.9))/1.34 Inter,sans-serif;color:var(--ink);border-left:3px solid var(--mint);padding-left:calc(var(--u)*1.4)}
-#k-rule.raw{font-size:max(15px,calc(var(--u)*1.25))}
-#k-oid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--faint)}
-.ticker{grid-column:1/-1;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:calc(var(--u)*.9) 0;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.ticker-in{display:inline-flex;gap:calc(var(--u)*2.4);animation:tick 70s linear infinite;font:500 max(14px,calc(var(--u)*1.25)) Inter,sans-serif;color:var(--mute)}
-.ticker b{color:var(--ink);font-weight:600}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-/* 2 why */
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:center}
-.why .big{font:700 max(30px,calc(var(--u)*4.4))/1.08 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--mint)}
-.fig{position:relative;min-height:200px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-svg text{font-family:Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-/* 3 loop */
-.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--u)*1.2);align-self:center}
-.route::before{content:"";position:absolute;left:calc(var(--u)*1.3);right:4%;top:calc(var(--u)*1.05);height:calc(var(--u)*.5);background:var(--line);border-radius:9px}
-.token{position:absolute;top:calc(var(--u)*.65);left:4%;z-index:1;width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);border-radius:50%;background:var(--mint);animation:travel 9s ease-in-out infinite}
-@keyframes travel{0%{left:4%}88%{left:calc(96% - var(--u)*1.3)}100%{left:calc(96% - var(--u)*1.3);opacity:0}}
-.st{position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
-.st .n{position:relative;z-index:2;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--faint);font:700 max(13px,calc(var(--u)*1.15)) "Space Grotesk";color:var(--mute);margin-bottom:calc(var(--u)*.9)}
-.st.ai .n{border-color:var(--mint);color:var(--mint)}
-.st h3{margin:0;font:700 max(18px,calc(var(--u)*1.9))/1.1 "Space Grotesk",sans-serif}
-.tag{align-self:flex-start;font-size:max(12px,calc(var(--u)*.95));padding:.1em .6em;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
-.st.ai .tag{border-color:var(--mint);color:var(--mint)}
-.back{grid-column:1/-1;margin-top:calc(var(--u)*1.6);display:flex;align-items:center;gap:calc(var(--u)*1);color:var(--mute)}
-.back::before{content:"";flex:0 0 calc(var(--u)*6);height:2px;background:var(--mint);opacity:.6}
-/* 4 lesson */
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*1.4);position:relative;align-content:start;padding-top:calc(var(--u)*2.4)}
-.tl::before{content:"";position:absolute;left:0;right:0;top:calc(var(--u)*.8);height:2px;background:var(--line)}
-.ev{position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*.9)}
-.ev::before{content:"";position:absolute;top:calc(var(--u)*-2.05);left:0;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
-.ev .when{font:600 max(13px,calc(var(--u)*1.1)) Inter;color:var(--mute)}
-.ev h3{margin:0;font:700 max(17px,calc(var(--u)*1.7))/1.15 "Space Grotesk"}
-.ev .plain{font:500 max(16px,calc(var(--u)*1.5))/1.35 Inter,sans-serif;color:var(--ink)}
-.ev blockquote{margin:0;font-size:max(13px,calc(var(--u)*1.15));line-height:1.45;color:var(--mute);border-left:2px solid var(--line);padding-left:calc(var(--u)*1)}
-.ev .num{margin-top:auto}
-.moral{margin-top:calc(var(--u)*1.8);font:600 max(17px,calc(var(--u)*1.8)) "Space Grotesk";color:var(--mint)}
-/* 5 judge */
-.judge{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:start}
-.sq{display:grid;grid-template-columns:repeat(37,1fr);gap:calc(var(--u)*.28)}
-.sq i{aspect-ratio:1;border-radius:2px;border:1px solid var(--line)}
-.sq i.k{background:var(--coral);border-color:var(--coral)}
-.sq i.rm{background:#4a4e5a;border-color:#4a4e5a}
-.sq i.rc{background:#7f9cf5;border-color:#7f9cf5}
-.sq i.p{background:var(--mint);border-color:var(--mint);box-shadow:0 0 calc(var(--u)*1) var(--mint)}
-.legend{display:grid;grid-template-columns:auto auto 1fr;gap:calc(var(--u)*.5) calc(var(--u)*1);align-items:center;margin-top:calc(var(--u)*1.6);font-size:max(14px,calc(var(--u)*1.25))}
-.legend i{display:inline-block;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:2px;border:1px solid var(--line)}
-.legend b{font:700 1.1em "Space Grotesk";text-align:right;font-variant-numeric:tabular-nums}
-.sealed{border-color:var(--mint)}
-/* 6 score */
-.score{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:stretch}
-.facts{display:flex;flex-direction:column;gap:calc(var(--u)*1.6);justify-content:center}
-/* 7 work */
-.work{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:stretch}
-.figs{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2) calc(var(--u)*2);align-content:center}
-.split{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*.6)}
-.split .panel p:first-child{font:700 max(16px,calc(var(--u)*1.55))/1.25 "Space Grotesk"}
-/* 8 broke */
-.mach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*1.2) calc(var(--u)*1.6);align-content:center;align-items:start}
-.mach h3{margin:0 0 calc(var(--u)*.2);font:700 max(15px,calc(var(--u)*1.4)) "Space Grotesk",sans-serif;color:var(--mute)}
-.mach .col{display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
-.job{display:flex;justify-content:space-between;gap:.8em;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.55) calc(var(--u)*.9);font-size:max(13px,calc(var(--u)*1.15));line-height:1.3}
-.job b{font-weight:600;color:var(--ink)}
-.job span{flex:none;color:var(--mute);white-space:nowrap;font-size:.9em}
-.guards{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.8) calc(var(--u)*1.6);margin-top:calc(var(--u)*.8)}
-.guard{border:1px solid var(--mint);border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.8) calc(var(--u)*.9)}
-.guard b{display:block;color:var(--mint);font:700 max(15px,calc(var(--u)*1.3)) "Space Grotesk",sans-serif}
-.guard span{display:block;color:var(--mute);font-size:max(13px,calc(var(--u)*1.12));line-height:1.35;margin-top:.3em}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.8);align-content:center}
-.three .panel{display:flex;flex-direction:column;gap:calc(var(--u)*1.1);padding:calc(var(--u)*2)}
-.three h3{margin:0;font:700 max(20px,calc(var(--u)*2.1))/1.15 "Space Grotesk",sans-serif;color:var(--mint)}
-.rules{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--u)*1.5) calc(var(--u)*3);align-content:center;align-items:center}
-.rules .hd{font-size:max(13px,calc(var(--u)*1.15));color:var(--mute)}
-.rules blockquote{margin:0;font:600 max(18px,calc(var(--u)*1.85))/1.3 "Space Grotesk",sans-serif;border-left:3px solid var(--mint);padding-left:calc(var(--u)*1.4)}
-.rules cite{display:block;margin-top:.5em;font:400 max(14px,calc(var(--u)*1.25)) Inter,sans-serif;color:var(--mute);font-style:normal}
-.rules .f{color:var(--mint);font-size:max(16px,calc(var(--u)*1.6));line-height:1.4}
-.rules>blockquote,.rules>.f{padding-bottom:calc(var(--u)*1.4)}
-.broke{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*1.1) calc(var(--u)*2.4);align-content:center}
-.broke .d{font:700 max(17px,calc(var(--u)*1.9)) "Space Grotesk";white-space:nowrap;color:var(--mute)}
-.broke .x{color:var(--ink)}
-.broke .f{color:var(--mint)}
-.broke .hd{font-size:max(13px,calc(var(--u)*1.15));color:var(--mute)}
-.broke>div{padding-bottom:calc(var(--u)*1.1);border-bottom:1px solid var(--line)}
-/* 9 next */
-.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:calc(var(--u)*3);align-content:center}
-.next h3{margin:0 0 calc(var(--u)*1.2);font:700 max(18px,calc(var(--u)*1.9)) "Space Grotesk";color:var(--mute)}
-.next ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
-.next li{display:grid;grid-template-columns:calc(var(--u)*9) minmax(0,1fr);gap:calc(var(--u)*1.2);align-items:baseline}
-.next li b{font:700 max(15px,calc(var(--u)*1.45)) "Space Grotesk";color:var(--mint);white-space:nowrap}
-/* 10 ask */
-.ask{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:calc(var(--u)*4);align-items:center}
-.ask ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
-.ask li{display:grid;grid-template-columns:calc(var(--u)*4) minmax(0,1fr);font-size:max(18px,calc(var(--u)*2));line-height:1.3}
-.ask li span:first-child{font:700 1.2em "Space Grotesk";color:var(--mint)}
-.qr{background:#fff;border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.6);width:min(100%,calc(var(--u)*24));justify-self:center}
+.nav{background:none;border:0;color:var(--faint);font:inherit;padding:.2em .5em;cursor:pointer}
+.live{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:calc(var(--u)*5);align-items:stretch}
+.live-l{display:flex;flex-direction:column;gap:calc(var(--u)*1.6)}
+.chip{display:flex;align-items:center;gap:.7em;font:700 max(18px,calc(var(--u)*2.2)) "Space Grotesk",sans-serif;letter-spacing:.08em;color:var(--mint)}
+.chip b{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:500}
+.live .mega{margin-top:auto}
+.cap{color:var(--mute);font-size:max(16px,calc(var(--u)*1.9));max-width:26ch}
+.trio{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*2);border-top:1px solid var(--line);padding-top:calc(var(--u)*2)}
+.trio b{display:block;font:700 max(28px,calc(var(--u)*4.2))/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trio span{display:block;color:var(--mute);margin-top:.5em;font-size:max(14px,calc(var(--u)*1.35))}
+.tape{position:relative;overflow:hidden;border-left:1px solid var(--line);padding-left:calc(var(--u)*4);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.tape-in{position:absolute;left:calc(var(--u)*4);right:0;top:0;animation:roll 46s linear infinite}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.tr{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:1em;align-items:baseline;padding:calc(var(--u)*.85) 0;border-bottom:1px solid var(--line);font-size:max(16px,calc(var(--u)*2));font-variant-numeric:tabular-nums}
+.tr time{color:var(--faint)}
+.tr b{font:700 1em "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.tr em{font-style:normal;font-weight:600}
+.tr em.l{color:var(--mint)}.tr em.s{color:var(--coral)}
+.center{justify-content:center}
+.xl{font-size:max(48px,calc(var(--u)*11));max-width:none}
+.sub{font:500 max(22px,calc(var(--u)*3.6))/1.1 "Space Grotesk",sans-serif;color:var(--mint);letter-spacing:-.02em}
+.by{color:var(--mute);font-size:max(15px,calc(var(--u)*1.7));margin-top:calc(var(--u)*3)}
+.fill{flex:1;position:relative;min-height:220px}
+.fill canvas{position:absolute;inset:0;width:100%;height:100%}
+.kill{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:calc(var(--u)*5);align-items:center}
+.fsq{display:grid;grid-template-columns:repeat(27,1fr);gap:calc(var(--u)*.38)}
+.fsq i{aspect-ratio:1;border-radius:calc(var(--u)*.22);border:1px solid #2c303b;background:#12141b;transition:background .5s,border-color .5s,opacity .7s,transform .7s,box-shadow .7s}
+.fsq.run i.d{background:var(--coral);border-color:var(--coral);opacity:.42}
+.fsq.run i.w{background:var(--mint);border-color:var(--mint);transform:scale(1.7);box-shadow:0 0 calc(var(--u)*2.2) var(--mint);position:relative;z-index:2}
+.knums{display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
+.knums b{display:block;font:700 max(40px,calc(var(--u)*6))/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.knums span{display:block;color:var(--mute);margin-top:.4em;font-size:max(15px,calc(var(--u)*1.55))}
+.pass{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*5);align-items:center}
+.pass .mega{font-size:max(64px,calc(var(--u)*15))}
+.spec{list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.5);font-size:max(17px,calc(var(--u)*1.9));color:var(--mute)}
+.spec b{color:var(--ink);font-weight:600}
+.spec .now{display:flex;align-items:center;gap:.7em;color:var(--mint);margin-top:calc(var(--u)*1);padding-top:calc(var(--u)*1.6);border-top:1px solid var(--line)}
+.gate{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:calc(var(--u)*1.6);align-items:center}
+.g{border:1px solid var(--line);border-radius:calc(var(--u)*1);padding:calc(var(--u)*2.4);display:flex;flex-direction:column;gap:calc(var(--u)*1);min-height:calc(var(--u)*17);justify-content:center;background:var(--panel)}
+.g b{font:700 max(20px,calc(var(--u)*2.6))/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.g span{color:var(--mute);font-size:max(15px,calc(var(--u)*1.6))}
+.g.on{border-color:var(--mint)}.g.on b{color:var(--mint)}
+.g.lock{border-style:dashed;background:none}.g.lock b{color:var(--faint)}
+.arrow{width:calc(var(--u)*4);height:2px;background:var(--faint);position:relative}
+.arrow::after{content:"";position:absolute;right:0;top:-5px;border:6px solid transparent;border-left-color:var(--faint);border-right:0}
+.nums{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*3.4) calc(var(--u)*4);align-content:center}
+.nums b{display:block;font:700 max(36px,calc(var(--u)*6.6))/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums span{display:block;color:var(--mute);margin-top:.5em;font-size:max(15px,calc(var(--u)*1.6));max-width:24ch}
+.gapd{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:0;align-items:center}
+.gapd>div{padding:calc(var(--u)*2.6);display:flex;flex-direction:column;gap:calc(var(--u)*1);min-height:calc(var(--u)*18);justify-content:center}
+.gapd b{font:700 max(20px,calc(var(--u)*2.8))/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.gapd span{color:var(--mute);font-size:max(15px,calc(var(--u)*1.6))}
+.gapd .side{border:1px solid var(--line);border-radius:calc(var(--u)*1)}
+.gapd .side b{color:var(--mute)}
+.gapd .mid{border:2px solid var(--mint);border-radius:calc(var(--u)*1);background:rgba(184,245,208,.06);box-shadow:0 0 calc(var(--u)*6) rgba(95,227,161,.18);margin:0 calc(var(--u)*-.6);z-index:1;min-height:calc(var(--u)*23)}
+.gapd .mid b{color:var(--mint);font-size:max(22px,calc(var(--u)*3.4))}
+.gapd .mid span{color:var(--ink)}
+.road{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*2);align-items:start;align-content:center;position:relative}
+.rs{border-top:3px solid var(--line);padding-top:calc(var(--u)*2);display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.rs b{font:700 max(28px,calc(var(--u)*4.6))/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.rs em{font-style:normal;font-weight:600;font-size:max(14px,calc(var(--u)*1.4));letter-spacing:.06em;text-transform:uppercase}
+.rs span{color:var(--mute);font-size:max(15px,calc(var(--u)*1.65));max-width:26ch}
+.rs.done{border-color:var(--mint2)}.rs.done em{color:var(--mint2)}
+.rs.now{border-color:var(--mint)}.rs.now b,.rs.now em{color:var(--mint)}
+.rs.next b,.rs.next em{color:var(--faint)}
+.ask{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) auto;gap:calc(var(--u)*5);align-items:center}
+.ask ol{list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*2.2);font-size:max(19px,calc(var(--u)*2.6));color:var(--mute)}
+.ask ol b{color:var(--ink);font-weight:600}
+.qr{background:#fff;border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.4);width:calc(var(--u)*21)}
 .qr svg{display:block;width:100%;height:auto}
-.qr p{color:#0b0b10;text-align:center;font:600 max(14px,calc(var(--u)*1.3)) Inter;margin-top:calc(var(--u)*1)}
-/* questions */
+.qr p{color:#06070a;text-align:center;font:600 max(13px,calc(var(--u)*1.2)) Inter;margin-top:calc(var(--u)*.9)}
 .qmenu{position:fixed;inset:0;background:var(--bg);z-index:9;display:grid;place-items:center;padding:calc(var(--u)*5)}
 .qmenu[hidden]{display:none}
-.qmenu ol{list-style:none;margin:calc(var(--u)*2) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:calc(var(--u)*.9) calc(var(--u)*1.6);width:min(92vw,calc(var(--u)*88))}
-.qmenu button{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:500 max(17px,calc(var(--u)*1.7)) Inter;padding:calc(var(--u)*1) calc(var(--u)*1.4);border-radius:calc(var(--u)*.6);cursor:pointer;display:grid;grid-template-columns:calc(var(--u)*3) 1fr}
+.qmenu h2{font:700 max(30px,calc(var(--u)*4.4)) "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.qmenu ol{list-style:none;margin-top:calc(var(--u)*2);display:grid;gap:calc(var(--u)*.9);width:min(92vw,calc(var(--u)*70))}
+.qmenu button{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:500 max(17px,calc(var(--u)*1.9)) Inter;padding:calc(var(--u)*1.1) calc(var(--u)*1.5);border-radius:calc(var(--u)*.6);cursor:pointer;display:grid;grid-template-columns:calc(var(--u)*3) 1fr}
 .qmenu button:hover,.qmenu button:focus-visible{border-color:var(--mint);outline:none}
 .qmenu button span{color:var(--mint);font-weight:700}
-.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*3);align-content:center}
-.qa ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
-.qa li{padding-left:calc(var(--u)*1.6);position:relative}
-.qa li::before{content:"";position:absolute;left:0;top:.62em;width:calc(var(--u)*.6);height:calc(var(--u)*.6);border-radius:50%;background:var(--mint)}
-.qa pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1.6);font-size:max(12px,calc(var(--u)*1.08));line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
-.qtag{font:600 max(13px,calc(var(--u)*1.1)) Inter;color:var(--mint)}
-.pub{display:none}
-body.public .pub{display:revert}
-body.public .room{display:none!important}
-body.public .why{grid-template-columns:minmax(0,1fr)}
-/* phones and narrow windows: the screens become one scrolling page */
+.qt{font:600 max(13px,calc(var(--u)*1.2)) Inter;color:var(--mint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:calc(var(--u)*1)}
+.q .h{font-size:max(30px,calc(var(--u)*4.6));max-width:26ch}
+.lead{font:600 max(20px,calc(var(--u)*2.8))/1.2 "Space Grotesk",sans-serif;color:var(--mint);letter-spacing:-.02em}
+.pts{list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.5);font-size:max(17px,calc(var(--u)*2));max-width:62ch}
+.pts li{padding-left:calc(var(--u)*2);position:relative;color:var(--ink)}
+.pts li::before{content:"";position:absolute;left:0;top:.6em;width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:50%;background:var(--mint)}
+.qgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--u)*4);align-items:stretch}
+.stats{display:flex;flex-direction:column;gap:calc(var(--u)*1.8);justify-content:center}
+.stats b{display:block;font:700 max(26px,calc(var(--u)*3.8))/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.stats span{display:block;color:var(--mute);font-size:max(14px,calc(var(--u)*1.35));margin-top:.35em}
+svg text{font-family:Inter,sans-serif;fill:var(--mute)}
+pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1.6);font-size:max(12px,calc(var(--u)*1.15));line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:899px),(max-aspect-ratio:1/1){
   html,body{height:auto}
   body{overflow-x:clip;overflow-y:visible}
-  .num{white-space:normal}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .num.md{font-size:26px}
   .stage{position:static}
-  .screen{position:relative;opacity:1;visibility:visible;display:block;padding:44px max(5vw,16px,env(safe-area-inset-left,0px)) 40px;border-top:1px solid var(--line)}
-  .screen>*+*{margin-top:22px}
+  .screen{position:relative;opacity:1;visibility:visible;padding:48px max(5vw,16px,env(safe-area-inset-left,0px)) 44px;border-top:1px solid var(--line);gap:24px;min-height:0}
+  .beat{opacity:1;transform:none}
   .bar,.qmenu{display:none}
-  .live-grid,.why,.judge,.score,.work,.next,.ask,.qa{grid-template-columns:minmax(0,1fr)}
-  .route,.tl{grid-template-columns:minmax(0,1fr);gap:22px}
-  .route::before,.token,.tl::before,.ev::before{display:none}
-  .broke,.rules,.mach,.guards,.three{grid-template-columns:minmax(0,1fr)}
-  .rules .hd{display:none}
-  .broke .hd{display:none}
-  .fig{min-height:240px}
-  .sq{grid-template-columns:repeat(25,1fr)}
-  .next li{grid-template-columns:7em minmax(0,1fr)}
-  .ask li{grid-template-columns:2.2em minmax(0,1fr)}
+  .live,.kill,.pass,.ask,.qgrid,.gate,.gapd,.road,.nums{grid-template-columns:minmax(0,1fr);gap:22px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tape{height:300px;border-left:0;padding-left:0}
+  .tape-in{left:0}
+  .arrow{display:none}
+  .g,.gapd>div{min-height:0}
+  .gapd .mid{margin:0}
+  .fill{min-height:260px}
+  .fsq{grid-template-columns:repeat(20,1fr)}
+  .mega{white-space:normal}
+  .foot{margin-top:0}
+  .trio{gap:12px}
 }
-@media (prefers-reduced-motion:reduce){.ticker-in,.token,.live .dot{animation:none}.screen{transition:none}}
+.still *,.still *::before{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.tape-in,.pulse{animation:none}.beat{transition:none}}
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
 
-<!-- 1 LIVE -->
-<section class="screen" id="live" data-n="1">
-  <div>
-    <h1 class="room">This laptop is running an AI trader. Right now.</h1>
-    <h1 class="pub">An AI trader that runs on my laptop, around the clock.</h1>
-  </div>
-  <div class="live-grid">
-    <div class="tiles">
-      <div class="panel tile"><p class="s">Practice trades it opened in the last 24 hours</p><p class="num mint" id="k-24h">–</p></div>
-      <div class="panel tile"><p class="s">Positions open on its practice account now</p><p class="num" id="k-open">–</p></div>
-      <div class="panel tile"><p class="s">Coins it read at the last 15-minute mark</p><p class="num" id="k-coins">–</p><p class="s" id="k-mark"></p></div>
-      <div class="panel tile"><p class="s">Practice trades since 23 September</p><p class="num" id="k-total">–</p><p class="s" id="k-coinsT"></p></div>
-    </div>
-    <div class="panel words">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1em;flex-wrap:wrap"><p class="s">Its last trade</p><p class="clock" id="clock"></p></div>
-      <p class="num md" id="k-trade">–</p>
-      <p class="s" id="k-rulewho">Why? A rule Claude wrote:</p>
-      <blockquote id="k-rule">–</blockquote>
-      <p class="s room" id="k-raw"></p>
-      <p class="s room" id="k-oid"></p>
-      <p class="s" style="margin-top:auto">Fake money, real prices. Real money stays locked until I switch it on.</p>
-    </div>
-    <div class="ticker" aria-label="Positions open now"><div class="ticker-in" id="ticker"></div></div>
-  </div>
-</section>
-
-<!-- 2 WHY -->
-<section class="screen" id="why" data-n="2" data-quiet="1">
-  <div>
-    <h2 class="room">I've traded crypto by hand for three years. I'm profitable for five days, then on the sixth I lose it all.</h2>
-    <h2 class="pub">I've traded crypto by hand for three years, and I could not stay consistent.</h2>
-  </div>
-  <div class="why">
-    <div style="display:flex;flex-direction:column;gap:calc(var(--u)*2)">
-      <p class="big">So I'm training an AI to not trade like me.</p>
-      <p class="t m">Anyone can ask an AI for a trading idea. The hard part is knowing whether the idea is true before real money is on the line. So I built the machine that checks: every idea is written down first, traded with fake money, and dropped when the numbers kill it.</p>
-    </div>
-    <div class="room" style="display:flex;flex-direction:column;gap:8px;height:100%">
-      <div class="fig" id="fig-hand" style="flex:1;min-height:calc(var(--u)*26)"></div>
-      <p class="s">Sketch of my own hand-trading, not data.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 3 LOOP -->
-<section class="screen" id="loop" data-n="3">
-  <div><h2 class="long">Claude has the ideas. Code tests them, trades them and judges them.</h2><p class="t" style="margin-top:calc(var(--u)*1.1)">Every hour Claude reads the market and, when it has an idea, writes it as a rule. <span class="mint">I decided what counts as proof, and which ideas die.</span></p></div>
-  <div class="route">
-    <div class="token" aria-hidden="true"></div>
-    <div class="st"><span class="n">1</span><span class="tag">code</span><h3>Watch</h3><p class="num md" id="l-coins">–</p><p class="s">coins every 15 minutes: prices, money flowing in and out, and which way the crowd is betting</p></div>
-    <div class="st ai"><span class="n">2</span><span class="tag">Claude</span><h3>Write</h3><p class="num md mint" id="l-ideas">–</p><p class="s">rules, written in <span id="l-runs">1,589</span> runs with nobody at the keyboard. Each is an exact "if this, then trade"</p></div>
-    <div class="st"><span class="n">3</span><span class="tag">code</span><h3>Test</h3><p class="num md" id="l-studies">–</p><p class="s">history tests: each rule replayed on up to two years of past prices</p></div>
-    <div class="st"><span class="n">4</span><span class="tag">code</span><h3>Trade</h3><p class="num md" id="l-orders">–</p><p class="s" id="l-orders-s">practice trades, each risking about 0.5% with its stop-loss held by the exchange</p></div>
-    <div class="st"><span class="n">5</span><span class="tag">code</span><h3>Judge</h3><p class="num md" id="l-twins">–</p><p class="s">fake "twin" trades on random coins at the same moment, to tell skill from luck</p></div>
-    <p class="back s">The verdict goes back into Claude's notes, and the next hour starts from it.</p>
-  </div>
-</section>
-
-<!-- 4 LESSON -->
-<section class="screen" id="machine" data-n="4">
-  <div><h2 class="long">Behind those five steps: <span id="m-jobs">18</span> programs on this laptop, day and night.</h2>
-  <p class="t m" style="margin-top:calc(var(--u)*1)"><span id="m-lines">213,000</span> lines of code · <span id="m-mig">250</span> database changes · <span id="m-tests">183</span> test files · <span id="m-candles">20.7</span> million price candles stored</p></div>
-  <div class="mach">
-    <div class="col"><h3>Watch</h3>
-      <div class="job"><b>Live market feed</b><span>always on</span></div>
-      <div class="job"><b>Price, money-flow and crowd history</b><span>hourly</span></div>
-      <div class="job"><b>Real buy and sell quotes</b><span>every 60 s</span></div>
-      <div class="job"><b>Binance and Upbit announcements</b><span>every 5–15 s</span></div>
-      <div class="job"><b>8 more exchanges' announcements</b><span>every 60 s</span></div>
-    </div>
-    <div class="col"><h3>Think (Claude)</h3>
-      <div class="job"><b>Writes and reviews trading rules</b><span>hourly</span></div>
-      <div class="job"><b>Ranks the 40 most-traded coins</b><span>every 8 h</span></div>
-      <div class="job"><b>Sealed forecasts, scored later</b><span>every 8 h</span></div>
-    </div>
-    <div class="col"><h3>Trade</h3>
-      <div class="job"><b>Every rule checked on every coin</b><span>every 15 min</span></div>
-      <div class="job"><b>Order desk: places trades, checks every stop</b><span>every 60 s</span></div>
-      <div class="job"><b>The announcement rule</b><span>every 30 s</span></div>
-      <div class="job"><b>A slow trend rule</b><span>every 5 min</span></div>
-    </div>
-    <div class="col"><h3>Judge and report</h3>
-      <div class="job"><b>Scorekeeper: why each rule won or lost</b><span>hourly</span></div>
-      <div class="job"><b>Shadow results for every announcement</b><span>every 10 min</span></div>
-      <div class="job"><b>Phone bridge: alarms and commands</b><span>always on</span></div>
-    </div>
-    <div class="guards">
-      <p class="t" style="grid-column:1/-1">Four guards, each built after it broke silently:</p>
-      <div class="guard"><b>Money guard</b><span>May: pay-per-call AI spent $57 in one evening</span></div>
-      <div class="guard"><b>Heartbeat check · every 6 h</b><span>September: the cloud database was off for 11+ days and nothing told me</span></div>
-      <div class="guard"><b>Restart watchdog · every 60 s</b><span>October: the battery died 5 times in 6 days</span></div>
-      <div class="guard"><b>Clock guard · every 60 s</b><span>November: the clock ran 11 h 44 min slow; Bybit refused 4 days of orders</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="screen" id="lesson" data-n="5" data-quiet="1">
-  <div><h2 class="long">It learned a lesson from a loss. Then a test on 257 past cases said the lesson didn't pay.</h2></div>
-  <div style="align-self:center">
-    <div class="tl">
-      <div class="ev"><p class="when">23 Sep, 04:00</p><h3>A trade</h3><p class="plain">It bet that a coin up 35% in a day would fall.</p><blockquote>"4STOCK +35% 24h … a 1h close below the 0.01464 range low ends the higher-low structure"</blockquote><p class="s">Stopped out 78 minutes later.</p><p class="num md coral">−1.02R</p></div>
-      <div class="ev"><p class="when">23 Sep, 06:06</p><h3>The lesson it wrote</h3><p class="plain">That dip was a fake-out. Next time: wait for a weaker second top, or put the stop above the peak.</p><blockquote>"A single 1h close under a higher low in a pump that still has positive funding was a shakeout, not a top."</blockquote></div>
-      <div class="ev"><p class="when">23 Sep, 09:01</p><h3>The next trade uses it</h3><p class="plain">Same coin, stop above the peak, as the lesson said.</p><blockquote>"… stop above the peak (structure stop per 4STOCK lesson)"</blockquote><p class="s">Target hit.</p><p class="num md mint">+1.07R</p></div>
-      <div class="ev"><p class="when">23 Sep, 20:50</p><h3>The test</h3><p class="plain">A version of the "weaker second top" idea, replayed on 257 past cases from 180 days. It didn't pay.</p><blockquote>Claude dropped the idea itself the next day. Since then, only the machine's numbers may close an idea.</blockquote><p class="s">Average after costs.</p><p class="num md coral">−0.06R</p></div>
-    </div>
-    <p class="moral">Two trades are a story. 257 past cases are a test.</p>
-    <p class="t m" style="margin-top:calc(var(--u)*.8)">R = one unit of risk: what a trade loses if it hits its stop-loss (about 0.5% of the account). +1R wins that much; −1R loses it.</p>
-  </div>
-</section>
-
-<!-- 5 JUDGE -->
-<section class="screen" id="judge" data-n="6">
-  <div><h2 id="j-h">153 ideas dead so far. One alive, on trial.</h2></div>
-  <div class="judge">
-    <div>
-      <p class="s" style="margin-bottom:calc(var(--u)*1)">Every rule Claude has written, one square each, and what the machine decided</p>
-      <div class="sq" id="sq" aria-label="Every rule Claude has written, one square each"></div>
-      <div class="legend" id="legend"></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:calc(var(--u)*1.4)">
-      <div class="panel sealed">
-        <p class="s">A different search, by me: 34 families of ideas, each put to a sealed test (run once, on data the idea had never seen). One passed.</p>
-        <p class="num mint" style="margin:calc(var(--u)*.6) 0">+0.54R</p>
-        <p class="t">a trade after costs, on 78 sealed trades. It reacts to exchange announcements.</p>
+<section class="screen" id="live" data-n>
+  <div class="live">
+    <div class="live-l">
+      <p class="chip"><i class="pulse"></i><span id="lv-chip">LIVE</span><b id="clock"></b></p>
+      <p class="mega mint" id="c-total">–</p>
+      <p class="cap">trades placed by the machine since 23 September, on Bybit's practice account</p>
+      <div class="trio">
+        <div><b id="lv-open">–</b><span>positions open right now</span></div>
+        <div><b id="lv-24h">–</b><span>trades in the last 24 hours</span></div>
+        <div><b id="lv-last">–</b><span id="lv-last-l">since its last trade</span></div>
       </div>
-      <p class="t m">Live since 10 October: <b class="nw" id="j-notice">–</b>. Far too few to say anything. 1 of 34 can be luck. That is why it needs 100 live results before real money.</p>
+    </div>
+    <div class="tape" aria-label="The machine's latest trades"><div class="tape-in" id="tape"></div></div>
+  </div>
+</section>
+
+<section class="screen center" id="title" data-n>
+  <h1 class="h xl"><span class="beat">Trading Copilot</span></h1>
+  <p class="sub beat" style="--d:.6s">An autonomous AI trading lab.</p>
+  <p class="by beat" style="--d:1.2s">Bernardas Jankauskas, founder</p>
+</section>
+
+<section class="screen" id="markets" data-n>
+  <h2 class="h wide"><span class="beat"><span id="mk-n">839</span> markets.</span> <span class="beat" style="--d:.6s">Every 15 minutes.</span> <span class="beat mint" style="--d:1.2s">No human.</span></h2>
+  <div class="fill"><canvas id="grid"></canvas></div>
+  <p class="foot">Every perpetual futures market on Bybit: price, open interest, funding, crowd positioning, liquidations.</p>
+</section>
+
+<section class="screen warm" id="kill" data-n>
+  <h2 class="h wide"><span class="beat">AI invents strategies.</span> <span class="beat coral" style="--d:.7s">Statistics kills them.</span></h2>
+  <div class="kill">
+    <div class="fsq" id="fsq" aria-label="Every strategy Claude has written, one square each"></div>
+    <div class="knums">
+      <div><b id="k-all">–</b><span>strategies written by Claude</span></div>
+      <div><b class="coral" id="k-dead">–</b><span>eliminated: lost, or proved nothing, after fees</span></div>
+      <div><b class="mint" id="k-live">–</b><span>promoted to live trial</span></div>
     </div>
   </div>
 </section>
 
-<!-- 6 SCORE -->
-<section class="screen" id="score" data-n="7">
-  <div><h2>It is not profitable yet. Here is the real number.</h2><p class="t mint" style="margin-top:calc(var(--u)*1.1)">I don't have a winning strategy yet. I have a machine that kills losing ones with fake money.</p></div>
-  <div class="score">
-    <div class="fig" id="fig-eq"></div>
-    <div class="facts">
-      <div><p class="s">Practice account today, from $10,000 on 23 September</p><p class="num coral" id="s-eq">–</p></div>
-      <div><p class="s">Average result per closed trade, after fees and funding</p><p class="num md" id="s-r">–</p><p class="s" id="s-n"></p></div>
-      <div><p class="s">Fees, and funding (the cost of holding a futures bet), on a $10,000 account</p><p class="num md" id="s-fee">–</p><p class="s" id="s-pre"></p></div>
-      <div><p class="s">Real money lost trading</p><p class="num md mint">€0</p></div>
-    </div>
+<section class="screen" id="pass" data-n>
+  <h2 class="h wide"><span class="beat">One passed</span> <span class="beat mint" style="--d:.6s">the sealed test.</span></h2>
+  <div class="pass">
+    <p class="mega mint" id="p-r">+0.54R</p>
+    <ul class="spec">
+      <li><b>Per trade, after fees and funding</b></li>
+      <li>Out-of-sample: tested once, on 78 unseen trades</li>
+      <li>t-statistic 2.47 · 1 of 34 families searched</li>
+      <li class="now"><i class="pulse"></i><span>In live validation now: <span id="p-n">5</span> of 100 trades</span></li>
+    </ul>
+  </div>
+  <p class="foot">R is one unit of risk. +0.54R: on average, each trade earned 54% of what it risked.</p>
+</section>
+
+<section class="screen" id="zero" data-n>
+  <h2 class="h wide"><span class="beat">Real capital at risk:</span> <span class="beat mint" style="--d:.6s">€0.</span></h2>
+  <div class="gate">
+    <div class="g on"><b>Practice account</b><span><span id="z-n">4,639</span> trades with fake money, on live prices</span></div>
+    <i class="arrow"></i>
+    <div class="g"><b>The bar, set in advance</b><span>100 live trades · 16 weeks · t ≥ 3.5</span></div>
+    <i class="arrow"></i>
+    <div class="g lock"><b>Real capital</b><span>Locked in code. Only I can open it.</span></div>
+  </div>
+  <p class="foot big">Research phase: not yet profitable after fees. That is what the practice account is for.</p>
+</section>
+
+<section class="screen" id="built" data-n>
+  <h2 class="h wide"><span class="beat">8 months.</span> <span class="beat" style="--d:.6s">One founder.</span> <span class="beat mint" style="--d:1.2s"><span id="b-jobs">18</span> programs, 24/7.</span></h2>
+  <div class="nums">
+    <div><b id="b-lines">–</b><span>lines of code</span></div>
+    <div><b id="b-commits">–</b><span>commits, built with Claude Code</span></div>
+    <div><b id="b-runs">–</b><span>Claude runs with no one at the keyboard</span></div>
+    <div><b id="b-candles">–</b><span>price candles stored</span></div>
+    <div><b id="b-tests">–</b><span>backtests, on up to two years of history</span></div>
+    <div><b id="b-twins">–</b><span>control trades simulated, to separate skill from luck</span></div>
   </div>
 </section>
 
-<!-- 7 WORK -->
-<section class="screen" id="funds" data-n="8">
-  <div><h2 class="long">I'm not trying to beat hedge funds. I'm trying to beat my own hand.</h2></div>
-  <div class="three">
-    <div class="panel"><h3>Big money can't fit here</h3><p class="t">A $100 million fund can't trade a coin whose whole day is a few million dollars. A small account can. The one rule that passed its sealed test lives exactly there.</p></div>
-    <div class="panel"><h3>The bar is the small trader</h3><p class="t">The EU regulator found that <span class="nw">74–89%</span> of small traders' accounts lose money on leveraged trading. I was one of them for three years. That is what the machine has to beat.</p><p class="s" style="margin-top:auto">Source: ESMA, 2018, CFD accounts.</p></div>
-    <div class="panel"><h3>If it's impossible, I find out for €0</h3><p class="t">Every idea has to die on fake money first: <span id="f-dead">153</span> dead so far. Real money lost trading: €0. That proof is what eight months of work bought.</p></div>
+<section class="screen" id="gap" data-n>
+  <h2 class="h wide"><span class="beat">Too small for funds.</span> <span class="beat mint" style="--d:.7s">Too fast for humans.</span></h2>
+  <div class="gapd">
+    <div class="side"><b>Humans</b><span>can't watch <span id="g-n">839</span> markets, or hold discipline across 4,000 trades</span></div>
+    <div class="mid"><b>Where it hunts</b><span>Small markets. Minutes after an event. Fixed risk on every trade.</span></div>
+    <div class="side"><b>Funds</b><span>can't put $100 million into a market that trades a few million a day</span></div>
   </div>
 </section>
 
-<section class="screen" id="rules" data-n="9" data-quiet="1">
-  <div><h2 class="long">Claude wrote the code. I wrote the rules Claude can't break.</h2><p class="t" style="margin-top:calc(var(--u)*1.1)">Three years of trading by hand chose what it watches: money flow, the crowd, forced sell-offs.</p></div>
-  <div class="rules">
-    <div class="hd">What I said or caught</div><div class="hd">What the machine does now</div>
-    <blockquote>&ldquo;…not only you are fooling me, but you are fooling yourself…&rdquo;<cite>6 October, when the AI wrote &ldquo;no edge&rdquo; after a single test</cite></blockquote>
-    <div class="f">A result may only claim what was actually tested. A check at every save refuses a report that says more.</div>
-    <blockquote>&ldquo;I will not give AI access to real money until our system is profitable.&rdquo;<cite>19 September</cite></blockquote>
-    <div class="f">Real-money orders are blocked in the code, three times over. Only I can switch them on.</div>
-    <blockquote>An audit I ordered found Claude had closed 28 of its own ideas after about two trades each.<cite>27 September</cite></blockquote>
-    <div class="f">The database now refuses it. Only the machine's numbers can close an idea.</div>
-    <p class="s" style="grid-column:1/-1"><span id="r-dir">31</span> written rulings in all. These are not prompts: code and the database enforce them.</p>
+<section class="screen" id="road" data-n>
+  <h2 class="h wide"><span class="beat">Lab.</span> <span class="beat mint" style="--d:.6s">Edge.</span> <span class="beat dim" style="--d:1.2s">Capital.</span></h2>
+  <div class="road">
+    <div class="rs done"><b>Lab</b><em>Built</em><span>Autonomous since September. Moving from a laptop to a server in December.</span></div>
+    <div class="rs now"><b>Edge</b><em>Now</em><span>One strategy in live validation. A second on trial. Decision report: 31 December.</span></div>
+    <div class="rs next"><b>Capital</b><em>Next</em><span>My own first. Then partners', under EU rules.</span></div>
   </div>
 </section>
 
-<section class="screen" id="q-broke" data-q="4" data-quiet="1">
-  <div><p class="qtag">Question</p><h2>What went wrong along the way?</h2><p class="t" style="margin-top:calc(var(--u)*1)">It broke silently four times. Each time I built a guard.</p></div>
-  <div class="broke">
-    <div class="hd">When</div><div class="hd">What broke</div><div class="hd">What I built</div>
-    <div class="d">27 May</div><div class="x">The paid AI spent 57 dollars in one evening.</div><div class="f">A money guard: pay-per-call AI capped at zero. Claude runs on my flat subscription.</div>
-    <div class="d">September</div><div class="x">The cloud database was switched off. The machine was dead for at least 11 days and nothing told me.</div><div class="f">Moved the whole machine onto this laptop, with alarms that text my phone.</div>
-    <div class="d">October</div><div class="x">The laptop battery died five times in six days.</div><div class="f">Watchdogs that restart everything, and every outage measured.</div>
-    <div class="d">21–25 Nov</div><div class="x">The laptop clock ran 11 h 44 min slow. Bybit refused every order for four days.</div><div class="f">A clock guard that texts my phone within two minutes. 395,606 records repaired and checked.</div>
-  </div>
-</section>
-
-<!-- NEXT -->
-<section class="screen" id="next" data-n="10" data-quiet="1">
-  <div><h2 class="long">Since April, every turn was forced by a result.</h2></div>
-  <div class="next">
-    <div>
-      <h3>How I got here</h3>
-      <ol>
-        <li><b>April</b><span>Built a scanner that sent me trade signals from well-known chart setups.</span></li>
-        <li><b>6 Aug</b><span>Graded 140,895 simulated trades of those setups on 717 coins. Every setup came out negative.</span></li>
-        <li><b>19 Sep</b><span>Three years by hand, and I still lose it all on day six. From here, the machine must prove every idea.</span></li>
-        <li><b>23 Sep</b><span>Claude starts writing rules and trading the practice account: <span id="n-orders">4,638</span> trades since.</span></li>
-        <li><b>10 Oct</b><span>The first rule passes a sealed test: +0.54R a trade on 78 unseen trades.</span></li>
-      </ol>
-    </div>
-    <div>
-      <h3>Next</h3>
-      <ol>
-        <li><b>December</b><span>Move the machine to a 5-euro server, so a dead battery can't stop it.</span></li>
-        <li><b>Next verdict</b><span>One of Claude's own rules is on live trial. The machine confirms or kills it after 20 fresh results.</span></li>
-        <li><b>31 Dec</b><span>Decision report: which ideas live and which die.</span></li>
-        <li><b>2027</b><span>The announcement rule collects its 100 live results. It fires a few times a month.</span></li>
-        <li><b>Then</b><span>If a rule passes the bar I set on 27 September: real money, mine first and small, switched on only by me. If it keeps passing: partners' capital, under EU rules.</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- 10 ASK -->
-<section class="screen" id="ask" data-n="11">
-  <div><h2>Let me in, and hold me to my numbers.</h2></div>
+<section class="screen" id="ask" data-n>
+  <h2 class="h"><span class="beat">I want in.</span></h2>
   <div class="ask">
-    <div>
     <ol>
-      <li><span>1</span><span>A seat in the Founders Hub.</span></li>
-      <li><span>2</span><span>One introduction to someone who has built in quant trading, fintech or EU crypto rules.</span></li>
-      <li><span>3</span><span>In January I show you the 31 December report: what passed, what died, and why.</span></li>
+      <li><b>A seat</b> in the Founders Hub.</li>
+      <li><b>One introduction:</b> quant trading, fintech or EU crypto regulation.</li>
+      <li><b>A date in January</b> to show you the December results.</li>
     </ol>
-    <p class="t" style="margin-top:calc(var(--u)*2.6)"><span class="mint">What I bring:</span> one session for the Hub on running Claude with nobody at the keyboard: <span id="a-runs">1,589</span> runs, what broke, what it costs.</p>
-    </div>
     <div class="qr"><div id="qr"></div><p id="qr-url">janbernardas.github.io</p></div>
   </div>
+  <p class="foot big"><span class="mint">What I bring:</span> how to run Claude with no one at the keyboard. <span id="a-runs">1,592</span> runs of lessons.</p>
 </section>
 
-<!-- QUESTIONS (press Q) -->
-<section class="screen" id="q-who" data-q="1">
-  <div><p class="qtag">Question</p><h2>What did you do, and what did Claude do?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>Claude wrote the code. I'm not a programmer.</li>
-      <li>Three years of trading by hand taught me what to look at: funding, open interest, liquidations, the crowd. It also taught me that I can't trust my own hand.</li>
-      <li>So I decided what to build, what to test, what counts as proof, and which ideas die.</li>
-    </ul>
-    <ul class="t">
-      <li>The hard rules are mine: no real money until I switch it on; the AI can't grade itself; a test answers only for what it tested.</li>
-      <li><span id="q-dir">31</span> written records of my rulings, which every session must follow.</li>
-      <li>Anyone can ask Claude for code. Making a machine tell you the truth about money took 238 days.</li>
-    </ul>
+<section class="screen q" id="q-role" data-q="1">
+  <div><p class="qt">Question</p><h2 class="h wide">What is your role, and what is Claude's?</h2></div>
+  <p class="lead">I'm the architect and the risk manager.</p>
+  <ul class="pts">
+    <li>I decide what gets tested, what counts as proof, and what gets killed.</li>
+    <li>Three years of trading by hand set what the machine watches: open interest, funding, crowd positioning, liquidations.</li>
+    <li>Claude Code writes the code: <span id="q-commits">946</span> commits under my direction.</li>
+    <li><span id="q-dir">31</span> written rulings govern it. They are enforced in code, not in prompts.</li>
+  </ul>
+</section>
+<section class="screen q" id="q-profit" data-q="2">
+  <div><p class="qt">Question</p><h2 class="h wide">Is it profitable?</h2></div>
+  <p class="lead">Not yet. These are the exact numbers.</p>
+  <div class="qgrid">
+    <div class="fill" id="fig-eq"></div>
+    <div class="stats">
+      <div><b class="coral" id="s-eq">–</b><span>practice account today, from $10,000 on 23 September</span></div>
+      <div><b id="s-r">–</b><span id="s-n">average per closed trade, after fees and funding</span></div>
+      <div><b id="s-pre">–</b><span id="s-cost">before costs</span></div>
+      <div><b class="mint">€0</b><span>real capital lost</span></div>
+    </div>
   </div>
 </section>
-<section class="screen" id="q-business" data-q="2">
-  <div><p class="qtag">Question</p><h2>Is this a business?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>Today it's a research machine with one goal: an AI that trades my own money by itself, once it passes a bar I wrote in advance.</li>
-      <li>If it passes: more capital. Mine first, then partners'.</li>
-    </ul>
-    <ul class="t">
-      <li>If it never passes, the machine still did its job: it told me the truth cheaply, with practice money, before I risked real money.</li>
-      <li>Trading other people's money needs EU licences. That is why my second ask is an introduction.</li>
-    </ul>
-  </div>
+<section class="screen q" id="q-bar" data-q="3">
+  <div><p class="qt">Question</p><h2 class="h wide">When does real money go in?</h2></div>
+  <p class="lead">When a strategy passes a bar that was set before the results.</p>
+  <ul class="pts">
+    <li>The bar, set on 27 September: at least 100 live trades, 16 weeks, t ≥ 3.5.</li>
+    <li>The sealed-test strategy has <span id="q-notice">5 of 100</span> so far. It trades a few times a month; that sample is far too small to read.</li>
+    <li>One of Claude's strategies is on live trial: confirmed or killed after 20 fresh results.</li>
+    <li>Only I can switch real money on.</li>
+  </ul>
 </section>
-<section class="screen" id="q-verdict" data-q="3" data-label="The rule that passed: when is the verdict?">
-  <div><p class="qtag">Question</p><h2 class="long">Your one winner has 5 live trades. When do you get a verdict, and when does it die?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>It fires only a few times a month. <span id="q-notice">5 live trades since 10 October</span> say nothing yet, either way.</li>
-      <li>The bar was written on 27 September, before any result: at least 100 live results and at least 16 weeks (16 is only the minimum). At today's pace that is about two years.</li>
-    </ul>
-    <ul class="t">
-      <li>The 31 December report decides whether it is worth that wait, and whether more exchanges' announcements can feed it faster.</li>
-      <li>I don't decide when it dies. If its live record falls below the bar, the machine kills it. The same rule applies to every idea.</li>
-    </ul>
-  </div>
+<section class="screen q" id="q-funds" data-q="4">
+  <div><p class="qt">Question</p><h2 class="h wide">Why would this beat hedge funds?</h2></div>
+  <p class="lead">It doesn't compete with them.</p>
+  <ul class="pts">
+    <li>A $100 million fund can't fit into a market that trades a few million dollars a day.</li>
+    <li>The strategy that passed its sealed test lives exactly there: small markets, minutes after exchange announcements.</li>
+    <li>If there is nothing there, the machine tells me for €0.</li>
+  </ul>
 </section>
-<section class="screen" id="q-risk" data-q="5">
-  <div><p class="qtag">Question</p><h2>What about real money and risk?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>Each of Claude's practice trades risks 0.5% of the account, with the stop-loss placed on the exchange and read back. If the stop can't be confirmed, the trade is closed at once.</li>
-      <li>Real-money orders are blocked in the code: the practice address is fixed, a runtime check refuses anything else, and an audit checks every save.</li>
-    </ul>
-    <ul class="t">
-      <li>Only I can switch real money on: in my own words, with a key I create myself, after the go-live bar is passed.</li>
-      <li>The bar was written on 27 September, before the results: at least 100 trades over at least 16 weeks, with a strict statistical test.</li>
-    </ul>
-  </div>
+<section class="screen q" id="q-business" data-q="5">
+  <div><p class="qt">Question</p><h2 class="h wide">What is the business?</h2></div>
+  <p class="lead">A lab first. Capital second.</p>
+  <ul class="pts">
+    <li>Stage 1: a lab that finds strategies and kills the false ones. Built.</li>
+    <li>Stage 2: trade my own capital with what survives.</li>
+    <li>Stage 3: partners' capital, under EU licences. That is the introduction I'm asking for.</li>
+  </ul>
 </section>
-<section class="screen" id="q-fees" data-q="6" data-label="Why trade so much if fees eat the profit?">
-  <div><p class="qtag">Question</p><h2 class="long">If fees eat the profit, why does it trade 50 times a day?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>On practice, every trade tests a rule written before it opened. Practice money buys evidence.</li>
-      <li>Every verdict already counts fees and funding. A rule passes only if it wins after costs.</li>
-    </ul>
-    <ul class="t">
-      <li>Only rules that pass after costs would ever trade real money.</li>
-      <li>The fees are the lesson: before costs the trades made a small plus. Fees and funding are what turned it into a loss, so the bar counts them first.</li>
-    </ul>
-  </div>
+<section class="screen q" id="q-cost" data-q="6">
+  <div><p class="qt">Question</p><h2 class="h wide">What does it cost to run?</h2></div>
+  <p class="lead">Almost nothing.</p>
+  <ul class="pts">
+    <li>AI: €0 in API bills. Claude runs inside a flat subscription.</li>
+    <li>Market data: €0. The exchanges publish it.</li>
+    <li>Hardware: a laptop today, a €5-a-month server from December.</li>
+  </ul>
 </section>
-<section class="screen" id="q-cost" data-q="7">
-  <div><p class="qtag">Question</p><h2>What does it cost to run?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>No API bill: €0. Claude runs inside my Claude Max subscription. <span id="q-list"></span></li>
-      <li>Market data: €0. Bybit and the other exchanges publish it free.</li>
-    </ul>
-    <ul class="t">
-      <li>Hardware: this laptop. Next month a server for about 5 euros a month, so a dead battery can't stop it.</li>
-      <li>The most expensive thing was learning to spend nothing: 57 dollars in one evening, in May.</li>
-    </ul>
-  </div>
-</section>
-<section class="screen" id="q-claude" data-q="8">
-  <div><p class="qtag">Question</p><h2>How does Claude trade by itself?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>Once an hour the laptop starts Claude Code with no human in the loop. It reads a long board: the market, its scoreboard, its own notes.</li>
-      <li>It gets exactly one tool, and every action goes through it. It can't open other files or browse the web, and it never uses the paid API: it stops within seconds if it starts spending.</li>
-      <li>It answers in a fixed format; the code does the rest.</li>
-      <li>When the laptop sleeps or loses internet, it misses hours: last night, 12 in a row. That's why it moves to a server in December.</li>
+<section class="screen q" id="q-claude" data-q="7">
+  <div><p class="qt">Question</p><h2 class="h wide">How does Claude run by itself?</h2></div>
+  <div class="qgrid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <ul class="pts" style="justify-content:center">
+      <li>Every hour the machine starts Claude Code with no human in the loop.</li>
+      <li>It gets exactly one tool. It can't open other files, browse, or spend money.</li>
+      <li>It answers in a fixed format. Code does the rest.</li>
     </ul>
     <pre># abridged
 env -i … claude -p \
@@ -520,37 +348,22 @@ env -i … claude -p \
   --json-schema "$SCHEMA" &lt; board.txt</pre>
   </div>
 </section>
-<section class="screen" id="q-crypto" data-q="9">
-  <div><p class="qtag">Question</p><h2>Why crypto, and why Bybit?</h2></div>
-  <div class="qa">
-    <ul class="t">
-      <li>It never closes: the machine can test ideas 24 hours a day, 7 days a week.</li>
-      <li>Hundreds of coins, and free data down to every trade and every forced liquidation.</li>
-    </ul>
-    <ul class="t">
-      <li>Bybit's practice account speaks the same language as the real exchange. Going live means adding a separate, guarded real-money path, not rewriting the trader, and only when I switch it on.</li>
-      <li>It's the market I've traded by hand for three years.</li>
-    </ul>
-  </div>
-</section>
 </div>
 
 <div class="qmenu" id="qmenu" hidden>
   <div>
     <h2>Questions</h2>
     <ol id="qlist"></ol>
-    <p class="s" style="margin-top:calc(var(--u)*1.4)">Press a number, or Esc to go back. From an answer, Esc returns to where you were.</p>
   </div>
 </div>
 
 <div class="bar" id="bar">
-  <span class="pill" id="mode"><span class="dot"></span><span id="mode-t">Snapshot</span></span>
+  <span id="mode"></span>
   <span class="prog" id="prog"></span>
-  <span class="keys"><button class="nav" id="prev" aria-label="Previous">←</button> <button class="nav" id="nextb" aria-label="Next">→</button> &nbsp;Q questions · F full screen</span>
+  <span class="keys"><button class="nav" id="prev" aria-label="Previous">←</button><button class="nav" id="nextb" aria-label="Next">→</button> Q · F</span>
 </div>
 
 <script src="snapshot.js"></script>
-<script src="gloss.js"></script>
 <script>
 {
 const S = window.SNAPSHOT || {};
@@ -561,233 +374,165 @@ const tz = { timeZone: "Europe/Vilnius" };
 const hm = (t) => new Date(t).toLocaleTimeString("en-GB", { ...tz, hour: "2-digit", minute: "2-digit" });
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dm = (t) => { const p = new Intl.DateTimeFormat("en-GB", { ...tz, day: "numeric", month: "numeric" }).formatToParts(new Date(t)); return p.find((x) => x.type === "day").value + " " + MON[+p.find((x) => x.type === "month").value - 1]; };
-const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
-if (S.public) document.body.classList.add("public");
+const set = (id, v) => { const e = $(id); if (e && !e._anim) e.textContent = v; };
+const stageMode = () => matchMedia("(min-width:900px) and (min-aspect-ratio:1/1)").matches;
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches || /[?&]still/.test(location.search);
+if (still) document.documentElement.classList.add("still");
 
 const MAIN = [...document.querySelectorAll("section[data-n]")];
 const QS = [...document.querySelectorAll("section[data-q]")].sort((a, b) => a.dataset.q - b.dataset.q);
 const ALL = [...MAIN, ...QS];
 let cur = 0, lastMain = 0;
 
-function ago(t) {
-  const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000));
-  if (m < 1) return "just now";
-  if (m < 60) return m + " min ago";
-  const h = Math.floor(m / 60);
-  return h < 48 ? h + " h " + (m % 60) + " min ago" : Math.round(h / 24) + " days ago";
+function countUp(id, to, o = {}) {
+  const e = $(id); if (!e || to == null || isNaN(to)) return;
+  const f = (v) => (o.pre || "") + (o.dec ? v.toFixed(o.dec) : fmt(Math.round(v))) + (o.suf || "");
+  if (still || !stageMode()) { e.textContent = f(to); return; }
+  const t0 = performance.now(), dur = o.dur || 1400; cancelAnimationFrame(e._raf); e._anim = true;
+  const step = (now) => { const p = Math.max(0, Math.min(1, (now - t0) / dur)), q = 1 - Math.pow(1 - p, 3); e.textContent = f(to * q); if (p < 1) e._raf = requestAnimationFrame(step); else e._anim = false; };
+  e._raf = requestAnimationFrame(step);
 }
-function firstSentence(s) { return s ? s.split(/(?<=[.!?])\s+(?=[A-Z0-9])/)[0] : ""; }
-function trimRule(s) { if (!s) return "–"; return s.length > 200 ? s.slice(0, s.lastIndexOf(" ", 196)) + " …" : s; }
-const GLOSS = {
-  "stock-perp-offhours-drop-continuation-short": "When a stock's crypto contract falls more than 2% overnight, before the US market opens, bet the fall continues.",
-  "leader-shorts-pay-oi-builds-fade-short": "When a coin outruns the market while new money keeps betting against it, bet the rally fades.",
-  "oversold-longs-pay-bounce-long": "When a coin has been sold very hard and buyers are still paying to hold on, bet on a bounce.",
-  "runner-oi-backed-continuation-long": "When a coin is up over 30% in three days and new money is still coming in, bet it keeps running.",
-  "discount-oi-exit-washout-mirror-short": "When a coin's futures trade below its real price and holders are leaving, bet it keeps falling.",
-  "riskoff-day-broad-hour-pop-alt-turn-long": "On a red day, when almost every coin turns up in the same hour, bet the bounce continues.",
-  "retail-short-above-4h-ema-btc-weak-long": "When a coin stays strong while Bitcoin is weak and the crowd bets against it, bet it climbs further.",
-  "perp-cheap-all-day-red-bar-follow-short": "When a coin's futures have traded below its real price all day and it is still falling, bet it falls more.",
-  "discount-rise-oi-pile-fade-short": "When a coin rises but fresh money piles in to bet against it, bet the rise fades.",
-  "short-liq-bar-perp-discount-fade-short": "When a coin jumps only because losing bets were force-closed, bet the jump is given back.",
-  "discount-but-longs-still-paid-short": "When a coin's futures have traded below its real price for 12 hours, bet the selling continues.",
-  "neg-funding-retail-long-big-pop-short": "When small traders buy a coin that big players keep betting against, and it pops, bet the pop is sold.",
-  "broad-up-day-oi-shed-laggard-short": "On a day when most coins rise, a coin that falls behind while money leaves it: bet it keeps lagging.",
-  "4h-overbought-retail-short-weak-mkt-long": "When a coin runs hot in a weak market and the crowd bets against it, bet it keeps running.",
-  "solo-flush-btc-up-oi-exit-continuation-short": "When one coin drops alone while Bitcoin rises and money leaves it, bet the drop continues.",
-  "btc-weak-alt-overbought-hot-vol-long": "When one coin is being bought hard against a weak market, bet its strength continues.",
-  "oi-doubling-neg-funding-pump-8h-short": "When a coin pumps on a flood of borrowed money, bet the pump fades.",
-  "runner-rollover-oi-exit-short": "When a coin that ran up 30% turns down and its holders start leaving, bet it gives the gains back.",
-  "broad-red-hour-rich-perp-holds-long": "In an hour when almost everything falls, a coin that buyers still pay up for: bet it holds up.",
-  "laggard-shorts-pay-oi-builds-short": "When a coin falls behind the market and new money keeps betting against it, bet it keeps lagging.",
-};
-function trimRead(s) {
-  if (!s) return "–";
-  const parts = s.split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
-  let out = "";
-  for (const p of parts) { if ((out + " " + p).length > 300 && out) break; out += (out ? " " : "") + p; }
-  return out.trim();
-}
+function agoShort(t) { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
+const dead = () => { const v = D.verdicts || {}; return (v.killed_machine || 0) + (v.retired_machine || 0) + (v.retired_model || 0); };
+const big = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + " M" : fmt(n);
 
 function render() {
   const g = D.git || {};
-  const days = g.first ? Math.floor((Date.now() - new Date(g.first + "T00:00:00+03:00")) / 86400000) : 238;
-  // 1 live
-  set("k-24h", fmt(D.orders_24h));
-  set("k-open", fmt((D.open_positions || []).length));
-  set("k-coins", fmt(D.scan_coins));
-  set("k-mark", D.scan_mark ? "at " + hm(new Date(new Date(D.scan_mark).getTime() + 15 * 60000)) : "");
-  set("k-total", fmt(D.orders_total));
-  set("k-coinsT", "on " + fmt(D.coins_traded) + " different coins");
-  const op = D.open_positions || [];
-  const la = D.last_ai_trade;
-  if (la) {
-    set("k-trade", la.s.replace(/USDT$/, "") + " " + la.side.toLowerCase() + " · " + (mode === "live" ? ago(la.at) : hm(la.at) + ", " + dm(la.at)));
-    const dd = Math.round((new Date(la.at) - new Date(la.rule_at)) / 86400000);
-    const g = GLOSS[la.idea] || (window.GLOSS_EXTRA || {})[la.idea];
-    set("k-rulewho", "Why? A rule Claude wrote on " + dm(la.rule_at) + (dd >= 2 ? ", " + dd + " days earlier" : "") + (g ? ". In plain words:" : ":"));
-    $("k-rule").classList.toggle("raw", !g);
-    set("k-rule", g ? g : (S.public ? "One of the " + fmt(D.ideas) + " rules Claude has written." : "\u201C" + trimRule(la.rule) + "\u201D"));
-    set("k-raw", "");
-    set("k-oid", la.oid ? "Bybit's order ID: " + la.oid : "");
+  set("c-total", fmt(D.orders_total));
+  set("lv-chip", mode === "live" ? "LIVE" : "RECORDED " + dm(S.built_at || S.now) + ", " + hm(S.built_at || S.now));
+  set("lv-open", fmt((D.open_positions || []).length));
+  set("lv-24h", fmt(D.orders_24h));
+  if (D.last_order_at) { set("lv-last", mode === "live" ? agoShort(D.last_order_at) : hm(D.last_order_at)); set("lv-last-l", mode === "live" ? "since its last trade" : "its last trade"); }
+  const tape = $("tape"), rec = D.recent || [];
+  if (tape.dataset.k !== String(D.orders_total)) {
+    tape.dataset.k = String(D.orders_total); tape.textContent = "";
+    for (let r = 0; r < 2; r++) for (const x of rec) {
+      const row = document.createElement("div"); row.className = "tr";
+      const t = document.createElement("time"); t.textContent = hm(x.at);
+      const b = document.createElement("b"); b.textContent = x.s.replace(/USDT$/, "");
+      const e = document.createElement("em"); e.className = x.side === "LONG" ? "l" : "s"; e.textContent = x.side === "LONG" ? "▲ LONG" : "▼ SHORT";
+      row.append(t, b, e); tape.append(row);
+    }
   }
-  const tk = $("ticker"); tk.textContent = "";
-  const chips = op.length ? op : [];
-  for (let r = 0; r < 2; r++) for (const p of chips) {
-    const sp = document.createElement("span");
-    const b = document.createElement("b"); b.textContent = p.s.replace(/USDT$/, "");
-    sp.append(b, document.createTextNode(" " + (p.side === "LONG" ? "▲ long" : "▼ short") + " · " + hm(p.at)));
-    tk.append(sp);
-  }
-  if (!chips.length) tk.textContent = "No positions open at this moment.";
-  // 3 loop
-  set("l-coins", fmt(D.scan_coins));
-  set("l-ideas", fmt(D.ideas));
-  set("l-runs", fmt(D.ai_cycles_ok)); set("a-runs", fmt(D.ai_cycles_ok));
-  set("m-jobs", fmt(D.jobs || 18)); set("m-lines", fmt(Math.round((g.lines || 213000) / 1000) * 1000)); set("m-mig", fmt(g.migrations || 250)); set("m-tests", fmt(g.tests || 183));
-  if (D.candles) set("m-candles", (D.candles / 1e6).toFixed(1));
-  set("l-studies", fmt(D.studies));
-  set("l-orders", fmt(D.orders_total)); set("n-orders", fmt(D.orders_total));
-  set("l-orders-s", "practice trades on " + fmt(D.coins_traded) + " coins, each risking about 0.5% with its stop-loss held by the exchange");
-  set("l-twins", D.twins ? (D.twins / 1e6).toFixed(1) + " M" : "–");
-  // 5 judge
-  const v = D.verdicts || {};
-  const k = v.killed_machine || 0, rm = v.retired_machine || 0, rc = v.retired_model || 0, p = v.screened_machine || 0;
-  const rest = Math.max(0, (D.ideas || 0) - k - rm - rc - p);
-  set("f-dead", fmt(k + rm + rc));
-  set("j-h", fmt(k + rm + rc) + " ideas dead so far. " + (p === 1 ? "One" : fmt(p)) + " alive, on trial.");
-  const sq = $("sq"); sq.textContent = "";
-  const cls = [["p", p], ["k", k], ["rm", rm], ["rc", rc], ["", rest]];
-  for (const [c, n] of cls) for (let i = 0; i < n; i++) { const e = document.createElement("i"); if (c) e.className = c; sq.append(e); }
-  const lg = $("legend"); lg.textContent = "";
-  const rows = [["p", p, "passed the machine's first check, now on live trial"], ["k", k, "killed by the machine: lost after costs"], ["rm", rm, "retired by the machine: no proof after enough trades"], ["rc", rc, "dropped by Claude itself, before I blocked that"], ["", rest, "no verdict yet: still collecting trades, or rewritten as a newer version"]];
-  for (const [c, n, t] of rows) {
-    const i = document.createElement("i"); if (c) i.className = c;
-    const sw = document.createElement("span"); sw.className = "sq"; sw.style.display = "block";
-    const sqi = document.createElement("i"); sqi.style.cssText = "display:block;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);min-width:12px;min-height:12px;border-radius:2px;border:1px solid var(--line)";
-    if (c === "p") sqi.style.background = "var(--mint)"; if (c === "k") sqi.style.background = "var(--coral)"; if (c === "rm") sqi.style.background = "#4a4e5a"; if (c === "rc") sqi.style.background = "#7f9cf5";
-    const b = document.createElement("b"); b.textContent = fmt(n);
-    const s = document.createElement("span"); s.textContent = t;
-    lg.append(sqi, b, s);
-  }
-  if (D.notice) { const nr = (D.notice.r > 0 ? "+" : "−") + Math.abs(Number(D.notice.r)).toFixed(1) + "R"; set("j-notice", fmt(D.notice.n) + " trades, " + nr); set("q-notice", fmt(D.notice.n) + " live trades since 10 October (" + nr + ")"); }
-  // 6 score
+  set("mk-n", fmt(D.scan_coins)); set("g-n", fmt(D.scan_coins));
+  set("k-all", fmt(D.ideas)); set("k-dead", fmt(dead())); set("k-live", fmt((D.verdicts || {}).screened_machine || 1));
+  if (D.notice) { set("p-n", fmt(D.notice.n)); set("q-notice", fmt(D.notice.n) + " of 100 (" + (D.notice.r > 0 ? "+" : "−") + Math.abs(Number(D.notice.r)).toFixed(1) + "R)"); }
+  set("z-n", fmt(D.orders_total));
+  set("b-jobs", fmt(D.jobs || 18));
+  set("b-lines", fmt(Math.round((g.lines || 213000) / 1000) * 1000)); set("b-commits", fmt(g.commits)); set("b-runs", fmt(D.ai_cycles_ok));
+  set("b-candles", big(D.candles)); set("b-tests", fmt(D.studies)); set("b-twins", big(D.twins));
+  set("a-runs", fmt(D.ai_cycles_ok)); set("q-commits", fmt(g.commits)); set("q-dir", fmt(g.directives || 31));
   if (D.equity_now) set("s-eq", "$" + fmt(D.equity_now.v));
-  set("s-r", (D.mean_r_all > 0 ? "+" : "") + Number(D.mean_r_all).toFixed(2).replace("-", "−") + "R");
-  set("s-n", "About " + Math.round(Math.abs(D.mean_r_all) * 100) + " cents lost for every dollar it risks, over " + fmt(D.closed_n || D.orders_total) + " closed practice trades");
-  if (D.fees_all != null && D.funding_all != null) set("s-fee", "$" + fmt(D.fees_all - Math.min(0, D.funding_all)));
-  if (D.pnl_all != null && D.fees_all != null && D.funding_all != null) { const pre = D.pnl_all + D.fees_all - D.funding_all; set("s-pre", "Before costs the trades made a small plus: " + (pre >= 0 ? "+$" : "−$") + fmt(Math.abs(pre)) + ". Fees ($" + fmt(D.fees_all) + ") and funding ($" + fmt(Math.abs(D.funding_all)) + ") turned it into " + (D.pnl_all < 0 ? "−$" : "+$") + fmt(Math.abs(D.pnl_all)) + " on closed trades; the account also counts the trades still open. So a rule only passes if it wins after costs."); }
-  // 7 work
-  set("w-h", days + " days, " + fmt(g.commits || 945) + " commits, and I'm not a programmer. Claude wrote the code; I decided what it should do and what counts as proof.");
-  set("w-lines", fmt(g.lines));
-  set("w-mig", fmt(g.migrations));
-  set("w-db", D.market_bytes ? (D.market_bytes / 1e9).toFixed(1) + " GB" : "–");
-  set("w-db-s", "of market data on this laptop, " + (D.candles ? (D.candles / 1e6).toFixed(1) + " million price candles" : ""));
-  set("w-jobs", fmt(D.jobs || 18));
-
-  set("w-dir", fmt(g.directives || 31));
-  set("q-dir", fmt(g.directives || 31)); set("r-dir", fmt(g.directives || 31));
-  set("q-list", "Since September it has used " + fmt(D.list_usd) + " dollars' worth at list price, billed: " + fmt(D.billed_usd) + ".");
-  // 10 ask
+  if (D.mean_r_all != null) set("s-r", Number(D.mean_r_all).toFixed(2).replace("-", "−") + "R");
+  set("s-n", "average per closed trade, after fees and funding (" + fmt(D.closed_n) + " trades)");
+  if (D.pnl_all != null && D.fees_all != null && D.funding_all != null) {
+    const pre = D.pnl_all + D.fees_all - D.funding_all;
+    set("s-pre", (pre >= 0 ? "+$" : "−$") + fmt(Math.abs(pre)));
+    set("s-cost", "before costs. Fees and funding: −$" + fmt(D.fees_all - Math.min(0, D.funding_all)));
+  }
   if (S.qr_svg && !$("qr").firstChild) $("qr").innerHTML = S.qr_svg;
   if (S.public_url) set("qr-url", S.public_url.replace(/^https?:\/\//, "").replace(/\/$/, ""));
-  drawAll();
-  // mode pill
-  $("mode").classList.toggle("live", mode === "live");
-  set("mode-t", mode === "live" ? "Live from this laptop's database · " + (liveAt ? Math.round((Date.now() - liveAt) / 1000) + " s ago" : "") : "Numbers as of " + hm(S.built_at || S.now) + ", " + dm(S.built_at || S.now));
+  set("mode", mode === "live" ? "● live from this machine's database" : "recorded " + dm(S.built_at || S.now) + ", " + hm(S.built_at || S.now));
+  if (!stageMode()) { runKill(true); startGrid(); drawEq(); }
 }
 
-// charts
+let gridRaf = 0;
+function startGrid() {
+  const c = $("grid"); if (!c || !c.clientWidth) return;
+  const ctx = c.getContext("2d"), N = D.scan_coins || 839, flashes = new Map();
+  const dpr = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight;
+  c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = Math.ceil(Math.sqrt(N * W / H)), rows = Math.ceil(N / cols), gap = Math.min(W / cols, H / rows), r = gap * 0.17;
+  const ox = (W - cols * gap) / 2 + gap / 2, oy = (H - rows * gap) / 2 + gap / 2, t0 = performance.now();
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const frame = (now) => {
+    const t = (now - t0) / 1000; ctx.clearRect(0, 0, W, H);
+    const wave = ((t % 5) / 5) * (cols + 14) - 7;
+    if (rnd() < 0.3) flashes.set(Math.floor(rnd() * N), { t, c: rnd() < 0.5 ? "184,245,208" : "255,125,107" });
+    for (let i = 0; i < N; i++) {
+      const cx = i % cols, cy = Math.floor(i / cols), d = cx - wave;
+      let a = 0.14 + 0.8 * Math.exp(-d * d / 9), col = "245,246,248", rr = r;
+      const f = flashes.get(i);
+      if (f) { const age = t - f.t; if (age > 1.8) flashes.delete(i); else { const k = 1 - age / 1.8; a = Math.max(a, k); col = f.c; rr = r * (1 + 1.4 * k); } }
+      ctx.fillStyle = "rgba(" + col + "," + a.toFixed(3) + ")"; ctx.beginPath(); ctx.arc(ox + cx * gap, oy + cy * gap, rr, 0, 6.2832); ctx.fill();
+    }
+    if (!still) gridRaf = requestAnimationFrame(frame);
+  };
+  cancelAnimationFrame(gridRaf);
+  if (still) { for (let i = 0; i < 18; i++) flashes.set(Math.floor(rnd() * N), { t: 2.2 - rnd() * 1.4, c: rnd() < 0.5 ? "184,245,208" : "255,125,107" }); frame(t0 + 2200); return; }
+  gridRaf = requestAnimationFrame(frame);
+}
+
+function runKill(instant) {
+  const box = $("fsq"), N = D.ideas || 0; if (!box || !N) return;
+  if (box.childElementCount !== N) { box.textContent = ""; for (let i = 0; i < N; i++) box.append(document.createElement("i")); box.dataset.done = ""; }
+  if (instant && box.dataset.done) return;
+  const nd = dead(), kids = box.children, idx = [...Array(N).keys()];
+  let s = 20261130; for (let i = N - 1; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  for (const k of kids) { k.className = ""; k.style.transitionDelay = "0s"; }
+  box.classList.remove("run"); void box.offsetWidth;
+  idx.slice(0, nd).forEach((ix, j) => { kids[ix].classList.add("d"); kids[ix].style.transitionDelay = instant ? "0s" : (1.1 + j * 0.014).toFixed(3) + "s"; });
+  const w = kids[idx[nd]]; if (w) { w.classList.add("w"); w.style.transitionDelay = instant ? "0s" : (1.5 + nd * 0.014).toFixed(2) + "s"; }
+  box.classList.add("run"); box.dataset.done = "1";
+  if (!instant && still) instant = true;
+  if (!instant) { countUp("k-all", N, { dur: 900 }); const e = $("k-dead"); if (e) { e.textContent = "0"; setTimeout(() => countUp("k-dead", nd, { dur: 2200 }), 1100); } }
+}
+
 const NS = "http://www.w3.org/2000/svg";
-function svgIn(box) { box.textContent = ""; const s = document.createElementNS(NS, "svg"); box.append(s); return s; }
-function el(s, tag, a, txt) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; s.append(e); return e; }
-function fs(px) { return Math.max(13, px); }
 function drawEq() {
   const box = $("fig-eq"); if (!box || !box.clientWidth) return;
-  const ser = (D.equity_series || []).map((x) => ({ t: new Date(x.d + "T12:00:00Z").getTime(), v: +x.v }));
-  if (ser.length < 2) return;
-  const W = box.clientWidth, H = box.clientHeight, u = Math.min(innerWidth / 100, innerHeight / 56.25);
-  const L = 8, R = Math.max(110, u * 8), T = u * 3, B = u * 3.4;
-  const vmin = Math.min(...ser.map((d) => d.v), 10000) * 0.94, vmax = Math.max(...ser.map((d) => d.v), 10000) * 1.03;
-  const t0 = ser[0].t, t1 = ser[ser.length - 1].t;
-  const x = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), y = (v) => T + (vmax - v) / (vmax - vmin) * (H - T - B);
-  const s = svgIn(box);
+  const ser = (D.equity_series || []).map((x) => ({ t: new Date(x.d + "T12:00:00Z").getTime(), v: +x.v })); if (ser.length < 2) return;
+  const W = box.clientWidth, H = box.clientHeight, u = Math.max(8, Math.min(innerWidth / 100, innerHeight / 56.25));
+  const L = 8, R = u * 9, T = u * 2.5, B = u * 3.4;
+  const vmin = Math.min(...ser.map((d) => d.v)) * 0.94, vmax = Math.max(...ser.map((d) => d.v), 10000) * 1.03;
+  const t0 = ser[0].t, t1 = ser[ser.length - 1].t, x = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), y = (v) => T + (vmax - v) / (vmax - vmin) * (H - T - B);
+  box.textContent = ""; const s = document.createElementNS(NS, "svg"); s.setAttribute("width", W); s.setAttribute("height", H); s.style.cssText = "position:absolute;inset:0;overflow:visible"; box.append(s);
+  const el = (tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; s.append(e); return e; };
   const pts = ser.map((d) => x(d.t).toFixed(1) + "," + y(d.v).toFixed(1));
-  el(s, "path", { d: "M" + pts.join("L") + "L" + x(t1) + "," + (H - B) + "L" + x(t0) + "," + (H - B) + "Z", fill: "rgba(255,143,128,.12)" });
-  el(s, "line", { x1: L, x2: W - R, y1: y(10000), y2: y(10000), stroke: "#5b606c", "stroke-dasharray": "6 6" });
-  el(s, "text", { x: W - R + 10, y: y(10000) + 5, "font-size": fs(u * 1.1) }, "$10,000 start");
-  el(s, "path", { d: "M" + pts.join("L"), fill: "none", stroke: "#ff8f80", "stroke-width": Math.max(2.5, u * .28), "stroke-linejoin": "round" });
+  el("path", { d: "M" + pts.join("L") + "L" + x(t1) + "," + (H - B) + "L" + x(t0) + "," + (H - B) + "Z", fill: "rgba(255,125,107,.10)" });
+  el("line", { x1: L, x2: W - R, y1: y(10000), y2: y(10000), stroke: "#565b68", "stroke-dasharray": "6 6" });
+  el("text", { x: W - R + 10, y: y(10000) + 5, "font-size": Math.max(13, u * 1.2) }, "$10,000");
+  el("path", { d: "M" + pts.join("L"), fill: "none", stroke: "#ff7d6b", "stroke-width": Math.max(2.5, u * .3), "stroke-linejoin": "round" });
   const last = ser[ser.length - 1];
-  el(s, "circle", { cx: x(last.t), cy: y(last.v), r: Math.max(5, u * .5), fill: "#ff8f80" });
-  el(s, "text", { x: x(last.t) + 12, y: y(last.v) + 6, "font-size": fs(u * 1.3), style: "fill:#ff8f80;font-weight:700" }, "$" + fmt(last.v));
-  const months = ["2026-10-01", "2026-11-01"].map((d) => new Date(d + "T00:00:00Z").getTime()).filter((t) => t > t0 && t < t1);
-  el(s, "text", { x: L, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, "23 Sep");
-  el(s, "text", { x: x(t1) - u * 2.2, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, "today");
-  for (const m of months) { el(s, "line", { x1: x(m), x2: x(m), y1: H - B, y2: H - B + 6, stroke: "#5b606c" }); if (x(m) - L > u * 6) el(s, "text", { x: x(m) - 14, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][new Date(m).getUTCMonth()]); }
-  el(s, "line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#262833" });
+  el("circle", { cx: x(last.t), cy: y(last.v), r: Math.max(5, u * .55), fill: "#ff7d6b" });
+  el("text", { x: L, y: H - B + u * 2.4, "font-size": Math.max(13, u * 1.2) }, "23 Sep");
+  el("text", { x: x(t1) - u * 2.4, y: H - B + u * 2.4, "font-size": Math.max(13, u * 1.2) }, "today");
+  el("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#20232d" });
 }
-function drawGit() {
-  const box = $("fig-git"); if (!box || !box.clientWidth) return;
-  const by = (D.git || {}).by_day || {}; const keys = Object.keys(by).sort(); if (!keys.length) return;
-  const W = box.clientWidth, H = box.clientHeight, u = Math.min(innerWidth / 100, innerHeight / 56.25);
-  const L = 8, R = Math.max(90, u * 6), T = u * 3.2, B = u * 3.4;
-  const t0 = new Date(keys[0] + "T00:00:00Z").getTime(), t1 = Date.now();
-  let c = 0; const pts = [[t0, 0]];
-  for (const k of keys) { const t = new Date(k + "T00:00:00Z").getTime(); pts.push([t, c]); c += by[k]; pts.push([t, c]); }
-  pts.push([t1, c]);
-  const x = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), y = (v) => T + (1 - v / c) * (H - T - B);
-  const s = svgIn(box);
-  const d = pts.map((p) => x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join("L");
-  el(s, "path", { d: "M" + d + "L" + x(t1) + "," + (H - B) + "L" + x(t0) + "," + (H - B) + "Z", fill: "rgba(184,245,208,.16)" });
-  el(s, "path", { d: "M" + d, fill: "none", stroke: "#b8f5d0", "stroke-width": Math.max(2.5, u * .25) });
-  el(s, "text", { x: x(t1) + 10, y: y(c) + 8, "font-size": fs(u * 1.6), style: "fill:#b8f5d0;font-weight:700" }, fmt(c));
-  for (const m of ["2026-05-01", "2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "2026-10-01", "2026-11-01"]) {
-    const t = new Date(m + "T00:00:00Z").getTime(); if (t <= t0 || t >= t1) continue;
-    el(s, "line", { x1: x(t), x2: x(t), y1: H - B, y2: H - B + 6, stroke: "#5b606c" });
-    if (W > 520 || m.endsWith("-01") && ["05", "07", "09", "11"].includes(m.slice(5, 7))) el(s, "text", { x: x(t) - 12, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, new Date(t).toLocaleDateString("en-GB", { month: "short" }));
-  }
-  el(s, "text", { x: L, y: H - B + u * 2.4, "font-size": fs(u * 1.1) }, "6 Apr");
-  el(s, "line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#262833" });
-}
-function drawHand() {
-  const box = $("fig-hand"); if (!box || !box.clientWidth) return;
-  const W = box.clientWidth, H = box.clientHeight, u = Math.min(innerWidth / 100, innerHeight / 56.25);
-  const s = svgIn(box);
-  const vals = [100, 104, 109, 113, 118, 123, 30, 34, 38, 43, 47, 51, 12];
-  const T = u * 2, B = u * 3.2, x = (i) => 6 + i / (vals.length - 1) * (W - 12), y = (v) => T + (130 - v) / 130 * (H - T - B);
-  el(s, "path", { d: "M" + vals.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join("L"), fill: "none", stroke: "#a3a8b3", "stroke-width": Math.max(2.5, u * .28), "stroke-linejoin": "round" });
-  [[6, "day six"], [12, "and again"]].forEach(([i, lab]) => { el(s, "circle", { cx: x(i), cy: y(vals[i]), r: Math.max(5, u * .5), fill: "#ff8f80" }); el(s, "text", { x: x(i) - u * 4.5, y: y(vals[i]) + u * 2.6, "font-size": fs(u * 1.15), style: "fill:#ff8f80" }, lab); });
-  el(s, "text", { x: x(0), y: H - u * .6, "font-size": fs(u * 1.1) }, "profitable, profitable, profitable…");
-}
-function drawAll() { drawEq(); drawGit(); drawHand(); }
-const ro = new ResizeObserver(() => drawAll());
-for (const id of ["fig-eq", "fig-git", "fig-hand"]) { const b = $(id); if (b) ro.observe(b); }
 
-// navigation
 const prog = $("prog");
 for (let i = 0; i < MAIN.length; i++) prog.append(document.createElement("i"));
+function enter(id) {
+  cancelAnimationFrame(gridRaf);
+  if (id === "live") countUp("c-total", D.orders_total, { dur: 1800 });
+  if (id === "markets") startGrid();
+  if (id === "kill") runKill(false);
+  if (id === "pass") countUp("p-r", 0.54, { dec: 2, pre: "+", suf: "R", dur: 1300 });
+  if (id === "built") { const g = D.git || {}; countUp("b-lines", Math.round((g.lines || 213000) / 1000) * 1000); countUp("b-commits", g.commits); countUp("b-runs", D.ai_cycles_ok); countUp("b-tests", D.studies); }
+  if (id === "q-profit") requestAnimationFrame(drawEq);
+}
 function show(i, push = true) {
   cur = Math.max(0, Math.min(ALL.length - 1, i));
   if (cur < MAIN.length) lastMain = cur;
   ALL.forEach((s, j) => s.classList.toggle("on", j === cur));
-  [...prog.children].forEach((e, j) => e.classList.toggle("on", j <= (cur < MAIN.length ? cur : lastMain)));
+  [...prog.children].forEach((e, j) => e.classList.toggle("on", j <= lastMain));
   if (push) history.replaceState(null, "", "#" + ALL[cur].id);
-  $("mode").style.visibility = ALL[cur].dataset.quiet ? "hidden" : "";
-  requestAnimationFrame(drawAll);
+  if (stageMode()) enter(ALL[cur].id);
 }
 const qm = $("qmenu"), ql = $("qlist");
 QS.forEach((s, i) => {
   const li = document.createElement("li"), b = document.createElement("button");
-  const n = document.createElement("span"); n.textContent = String((i + 1) % 10);
-  const t = document.createElement("em"); t.style.fontStyle = "normal"; t.textContent = s.dataset.label || s.querySelector("h2").textContent;
+  const n = document.createElement("span"); n.textContent = String(i + 1);
+  const t = document.createElement("em"); t.style.fontStyle = "normal"; t.textContent = s.querySelector("h2").textContent;
   b.append(n, t); b.addEventListener("click", () => { qm.hidden = true; show(MAIN.length + i); }); li.append(b); ql.append(li);
 });
-const stageMode = () => matchMedia("(min-width:900px) and (min-aspect-ratio:1/1)").matches;
 addEventListener("keydown", (e) => {
   if (!stageMode() || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
   if (!qm.hidden) {
     if (k === "Escape" || k === "q" || k === "Q") { qm.hidden = true; e.preventDefault(); }
-    else if (/^[0-9]$/.test(k)) { const qi = k === "0" ? 9 : +k - 1; if (qi < QS.length) { qm.hidden = true; show(MAIN.length + qi); } }
+    else if (/^[1-9]$/.test(k) && +k <= QS.length) { qm.hidden = true; show(MAIN.length + +k - 1); }
     return;
   }
   if (["ArrowRight", "PageDown", " ", "Enter", "ArrowDown"].includes(k)) { e.preventDefault(); show(cur >= MAIN.length ? lastMain + 1 : cur + 1); }
@@ -796,19 +541,14 @@ addEventListener("keydown", (e) => {
   else if (k === "End") show(MAIN.length - 1);
   else if (k === "Escape") show(lastMain);
   else if (k === "q" || k === "Q") { qm.hidden = false; const f = ql.querySelector("button"); if (f) f.focus(); }
-  else if (k === "l" || k === "L") show(0);
   else if (k === "f" || k === "F") { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (_) { } }
   else if (/^[0-9]$/.test(k)) { const mi = k === "0" ? MAIN.length - 1 : +k - 1; if (mi < MAIN.length) show(mi); }
 });
 $("prev").addEventListener("click", () => show(cur >= MAIN.length ? lastMain : cur - 1));
 $("nextb").addEventListener("click", () => show(cur >= MAIN.length ? lastMain + 1 : cur + 1));
+addEventListener("resize", () => { if (ALL[cur].id === "markets") startGrid(); if (ALL[cur].id === "q-profit") drawEq(); });
 
-// clock + live data
-function tickClock() {
-  set("clock", mode === "live" ? new Date().toLocaleTimeString("en-GB", tz) : "");
-  if (mode === "live") set("mode-t", "Live from this laptop's database · read " + Math.round((Date.now() - liveAt) / 1000) + " s ago");
-}
-setInterval(tickClock, 1000);
+setInterval(() => { set("clock", new Date().toLocaleTimeString("en-GB", tz)); if (mode === "live" && D.last_order_at) set("lv-last", agoShort(D.last_order_at)); }, 1000);
 async function pull() {
   if (S.public || location.protocol === "file:") return;
   try {
@@ -822,10 +562,10 @@ async function pull() {
   render();
 }
 const start = ALL.findIndex((s) => "#" + s.id === location.hash);
+render();
 show(start >= 0 ? start : 0, false);
 if (location.hash === "#questions") qm.hidden = false;
 if (start > 0 && !stageMode()) ALL[start].scrollIntoView();
-render();
 pull();
 setInterval(pull, 30000);
 }

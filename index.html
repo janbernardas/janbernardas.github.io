@@ -433,7 +433,8 @@ function render() {
     }
   }
   set("mk-n", fmt(D.scan_coins)); set("g-n", fmt(D.scan_coins));
-  set("k-rest", (ex ? "That rule so far: " + fmt(ex.n) + " trades, " + (ex.r >= 0 ? "winning " : "losing ") + Math.round(Math.abs(ex.r) * 100) + " cents per dollar risked. " : "") + "The other " + fmt(Math.max(0, (D.ideas || 0) - dead() - ((D.verdicts || {}).screened_machine || 1))) + " are still being tested.");
+  const ex0 = D.example;
+  set("k-rest", (ex0 ? "That rule so far: " + fmt(ex0.n) + " trades, " + (ex0.r >= 0 ? "winning " : "losing ") + Math.round(Math.abs(ex0.r) * 100) + " cents per dollar risked. " : "") + "The other " + fmt(Math.max(0, (D.ideas || 0) - dead() - ((D.verdicts || {}).screened_machine || 1))) + " are still being tested.");
   set("k-all", fmt(D.ideas)); set("k-dead", fmt(dead())); set("k-live", fmt((D.verdicts || {}).screened_machine || 1));
   if (D.notice) { set("p-n", fmt(D.notice.n)); set("q-notice", fmt(D.notice.n) + " of 100 (" + (D.notice.r > 0 ? "+" : "−") + Math.abs(Number(D.notice.r)).toFixed(1) + "R)"); }
   set("z-n", fmt(D.orders_total)); set("t-all", fmt(D.orders_total));

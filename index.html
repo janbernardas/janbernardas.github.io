@@ -178,22 +178,6 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
 <body>
 <div class="stage" id="stage">
 
-<section class="screen" id="live" data-n>
-  <div class="live">
-    <div class="live-l">
-      <p class="chip"><i class="pulse"></i><span id="lv-chip">LIVE</span><b id="clock"></b></p>
-      <p class="mega mint" id="c-total">–</p>
-      <p class="cap">trades placed by the machine since 23 September, on Bybit's practice account</p>
-      <div class="trio">
-        <div><b id="lv-open">–</b><span>positions open right now</span></div>
-        <div><b id="lv-24h">–</b><span>trades in the last 24 hours</span></div>
-        <div><b id="lv-last">–</b><span id="lv-last-l">since its last trade</span></div>
-      </div>
-    </div>
-    <div class="tape" aria-label="The machine's latest trades"><div class="tape-in" id="tape"></div></div>
-  </div>
-</section>
-
 <section class="screen center" id="title" data-n>
   <h1 class="h xl"><span class="beat">Trading Copilot</span></h1>
   <p class="def beat" style="--d:.6s">An AI that trades crypto by itself. It practises with fake money, learns from every trade, and gets real money only when it proves it can win.</p>
@@ -233,6 +217,22 @@ pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:
     <div><b>0.5%</b><span>of the account risked per trade, with an automatic stop</span></div>
   </div>
   <p class="foot big">Fake money. Real prices. A practice account at Bybit, the exchange.</p>
+</section>
+
+<section class="screen" id="live" data-n>
+  <div class="live">
+    <div class="live-l">
+      <p class="chip"><i class="pulse"></i><span id="lv-chip">LIVE</span><b id="clock"></b></p>
+      <p class="mega mint" id="c-total">–</p>
+      <p class="cap">trades placed by the machine since 23 September, on Bybit's practice account</p>
+      <div class="trio">
+        <div><b id="lv-open">–</b><span>positions open right now</span></div>
+        <div><b id="lv-24h">–</b><span>trades in the last 24 hours</span></div>
+        <div><b id="lv-last">–</b><span id="lv-last-l">since its last trade</span></div>
+      </div>
+    </div>
+    <div class="tape" aria-label="The machine's latest trades"><div class="tape-in" id="tape"></div></div>
+  </div>
 </section>
 
 <section class="screen warm" id="kill" data-n>
